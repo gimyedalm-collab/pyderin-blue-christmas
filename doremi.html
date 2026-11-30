@@ -145,7 +145,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .agree-row .more{display:inline;margin:0}
 .pv{cursor:pointer;display:none;position:absolute;left:24px;right:24px;bottom:96px;z-index:2;padding:12px;background:#061643;border:1px solid var(--line);margin:0;font-family:Pretendard,sans-serif;font-size:12px;line-height:1.6;color:var(--mute)}
 .pv.on{display:block}
-.submit{margin-top:14px;width:100%;padding:13px;border:1px solid #dfe5f3;background:rgba(233,237,246,.04);color:#fff;font-family:"Gowun Batang",serif;font-size:15px;letter-spacing:.24em;cursor:pointer;transition:background .25s}
+.submit{margin-top:30px;width:100%;padding:13px;border:1px solid #dfe5f3;background:rgba(233,237,246,.04);color:#fff;font-family:"Gowun Batang",serif;font-size:15px;letter-spacing:.24em;cursor:pointer;transition:background .25s}
 .submit:active{background:rgba(233,237,246,.14)}
 .submit:disabled{opacity:.5}
 .msg{position:absolute;left:24px;right:24px;bottom:8px;font-family:Pretendard,sans-serif;font-size:12.5px;text-align:center;color:#ff9fb0}
@@ -386,8 +386,8 @@ form.onsubmit = async e => {
   const err = !pick.day ? t.e[0] : !pick.slot ? t.e[1] : !f.get("name").trim() ? t.e[2]
     : !/^[0-9+\-\s()]{9,}$/.test(f.get("phone")) ? t.e[3] : !f.get("agree") ? t.e[4] : "";
   msg.textContent = err; if (err) return;
-  const data = { date:`${YEAR}-12-${String(pick.day).padStart(2,"0")}`, venue:V.ko, slot:L.ko.slot(pick.slot), name:f.get("name").trim(), agency:"", instagram:"",
-    phone:f.get("phone").trim(), guests:pick.guests, consult:"", note:"", lang, serial:(Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2,5)).toUpperCase() };
+  const data = { date:`${YEAR}-12-${String(pick.day).padStart(2,"0")}`, venue:V.ko, slot:L.ko.slot(pick.slot), name:f.get("name").trim(),
+    phone:f.get("phone").trim(), guests:pick.guests, lang, serial:(Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2,5)).toUpperCase() };
   goBtn.disabled = true; goBtn.textContent = t.sending;
   try{
     if (ENDPOINT) await fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:new URLSearchParams(data)}); // 응답은 못 읽음(Apps Script CORS)

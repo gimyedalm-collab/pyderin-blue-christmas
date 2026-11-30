@@ -127,7 +127,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .agree input{-webkit-appearance:none;appearance:none;width:14px!important;height:14px;margin:0!important;padding:0!important;flex:none;border:1px solid #c9d1e6;cursor:pointer;background:none center/10px no-repeat}
 .agree input:checked{background-color:#e9edf6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.5 8.6 2.6' fill='none' stroke='%23061643' stroke-width='1.6'/%3E%3C/svg%3E")}
 .more{display:block;margin:4px auto 0;font-family:Pretendard,sans-serif;font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;background:none;border:0;cursor:pointer}
-.pv{cursor:pointer;display:none;position:absolute;left:24px;right:24px;bottom:84px;z-index:2;padding:12px;background:#061643;border:1px solid var(--line);margin:0;font-family:Pretendard,sans-serif;font-size:12px;line-height:1.6;color:var(--mute)}
+.c3{justify-content:flex-start;padding-top:112px}
+.c3 .ttl{position:absolute;top:34px;left:0;right:0}
+#d2{margin-top:6px}
+.pickd{min-height:18px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.step{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .5s ease}
+.step>div{overflow:hidden}
+.step.on{grid-template-rows:1fr;opacity:1}
+.c3 .step input:not([type=checkbox]){margin-top:4px;border-bottom:1px solid var(--line)}
+.c3 .step input:not([type=checkbox]):focus{border-bottom-color:#c9d1e6}
+#plus1{margin-top:12px}
+.agree-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.agree-row .agree{margin:0}
+.agree-row .more{display:inline;margin:0}
+.pv{cursor:pointer;display:none;position:absolute;left:24px;right:24px;bottom:96px;z-index:2;padding:12px;background:#061643;border:1px solid var(--line);margin:0;font-family:Pretendard,sans-serif;font-size:12px;line-height:1.6;color:var(--mute)}
 .pv.on{display:block}
 .submit{margin-top:14px;width:100%;padding:13px;border:1px solid #dfe5f3;background:rgba(233,237,246,.04);color:#fff;font-family:"Gowun Batang",serif;font-size:15px;letter-spacing:.24em;cursor:pointer;transition:background .25s}
 .submit:active{background:rgba(233,237,246,.14)}
@@ -201,20 +214,23 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 
     <div class="slide"><div class="sc"><form class="card velvet frame c3" id="rsvp" novalidate>
       <div class="ttl scr sv">Kindly reply</div>
-      <div class="lbl">Date<small>날짜</small></div>
-      <div class="vname">도레미약국</div><div class="chips" id="d1"></div>
-      <div class="vname">혼약국</div><div class="chips" id="d2"></div>
-      <div class="lbl">Time<small>시간</small></div>
-      <div class="chips" id="slots"></div>
-      <div class="devnote" data-dev>[초안] 시간대는 임시값</div>
-      <div class="lbl">Guest<small>오시는 분</small></div>
-      <label class="fill"><span>Name</span><input name="name" required autocomplete="name" placeholder="이름 또는 활동명"></label>
-      <label class="fill"><span>Tel</span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="본인 또는 매니저 연락처"></label>
-      <div class="chips" id="guests" style="margin-top:10px;gap:14px"><button type="button" class="chip g sel" data-g="0">본인</button><button type="button" class="chip g" data-g="1">1인 동반</button></div>
-      <label class="agree"><input type="checkbox" name="agree" required><span>개인정보 수집·이용에 동의해요 (필수)</span></label>
-      <button type="button" class="more" id="more">자세히 보기</button>
-      <div class="pv" id="pv">수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 여부<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u></div>
-      <button class="submit" type="submit" id="go">회신 보내기</button>
+      <div class="lbl">Date</div>
+      <div class="chips" id="d1"></div><div class="chips" id="d2"></div>
+      <div class="pickd" id="pickd" aria-live="polite">18–24 도레미약국 · 25–29 혼약국</div>
+      <div class="step" id="s2"><div>
+        <div class="lbl">Time</div>
+        <div class="chips" id="slots"></div>
+        <div class="devnote" data-dev>[초안] 시간대는 임시값</div>
+      </div></div>
+      <div class="step" id="s3"><div>
+        <div class="lbl">Guest</div>
+        <input name="name" required autocomplete="name" placeholder="이름 또는 활동명">
+        <input name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="연락처 (본인 또는 매니저)">
+        <div class="chips"><button type="button" class="chip g" id="plus1" aria-pressed="false">+1 동반</button></div>
+        <div class="agree-row"><label class="agree"><input type="checkbox" name="agree" required><span>개인정보 수집 동의</span></label><button type="button" class="more" id="more">보기</button></div>
+        <div class="pv" id="pv">수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 여부<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u></div>
+        <button class="submit" type="submit" id="go">회신 보내기</button>
+      </div></div>
       <div class="msg" id="msg" role="status"></div>
     </form></div></div>
   </div></div>
@@ -266,13 +282,16 @@ const W = ["일","월","화","수","목","금","토"];
 const wd = d => W[new Date(YEAR,MONTH,d).getDay()];
 const pick = {day:null, venue:null, slot:null, guests:"0"};
 const one = (box, btn) => { box.closest("form").querySelectorAll(box.dataset.group).forEach(x => x.classList.remove("sel")); btn.classList.add("sel"); document.getElementById("msg").textContent = ""; };
+const open = id => { const st = document.getElementById(id); if (st.classList.contains("on")) return; st.classList.add("on");
+  setTimeout(() => st.scrollIntoView({block:"nearest", behavior:"smooth"}), 450); };
 VENUES.forEach(v => { const el = document.getElementById(v.el); el.dataset.group = ".chip.day";
-  for (let d=v.from; d<=v.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.innerHTML = `${d}<small>${wd(d)}</small>`;
-    b.setAttribute("aria-label", `12월 ${d}일 ${wd(d)}요일, ${v.name}`); b.onclick = () => { one(el,b); pick.day = d; pick.venue = v.name; }; el.appendChild(b); } });
+  for (let d=v.from; d<=v.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.textContent = d;
+    b.setAttribute("aria-label", `12월 ${d}일 ${wd(d)}요일, ${v.name}`);
+    b.onclick = () => { one(el,b); pick.day = d; pick.venue = v.name; document.getElementById("pickd").textContent = `12월 ${d}일 ${wd(d)}요일 · ${v.name}`; open("s2"); }; el.appendChild(b); } });
 const slotsEl = document.getElementById("slots"); slotsEl.dataset.group = ".chip.t";
-SLOTS.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.textContent = s; b.onclick = () => { one(slotsEl,b); pick.slot = s; }; slotsEl.appendChild(b); });
-const gEl = document.getElementById("guests"); gEl.dataset.group = ".chip.g";
-gEl.querySelectorAll("button").forEach(b => b.onclick = () => { one(gEl,b); pick.guests = b.dataset.g; });
+SLOTS.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.textContent = s; b.onclick = () => { one(slotsEl,b); pick.slot = s; open("s3"); }; slotsEl.appendChild(b); });
+const p1 = document.getElementById("plus1");
+p1.onclick = () => { const on = p1.classList.toggle("sel"); p1.setAttribute("aria-pressed", on); pick.guests = on ? "1" : "0"; };
 document.getElementById("more").onclick = () => document.getElementById("pv").classList.toggle("on");
 document.getElementById("pv").onclick = () => document.getElementById("pv").classList.remove("on");
 

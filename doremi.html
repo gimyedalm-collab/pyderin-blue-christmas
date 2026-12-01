@@ -130,6 +130,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .c3 .ttl{position:absolute;top:34px;left:0;right:0}
 #d2{margin-top:6px}
 .pickd{min-height:18px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.ask{font-style:normal;letter-spacing:.02em;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:.95}}
 .step{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .5s ease}
 .step>div{overflow:hidden}
 .step.on{grid-template-rows:1fr;opacity:1}
@@ -245,6 +247,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
       <div class="step" id="s2"><div>
         <div class="lbl">Time</div>
         <div class="chips" id="slots"></div>
+        <div class="pickd ask" id="askt" aria-live="polite"></div>
       </div></div>
       <div class="step" id="s3"><div>
         <div class="lbl">VIP</div>
@@ -297,12 +300,14 @@ function swish(){ try{
 const box = document.getElementById("box"), stage = document.getElementById("stage"), hold = document.getElementById("hold");
 // 카드 연 뒤 아래 안내, 조금이라도 내리면 사라짐
 const scrl = document.getElementById("scrl");
-addEventListener("scroll", () => { if (scrollY > 40) scrl.classList.remove("on"); }, {passive:true});
+const lastSlide = document.querySelectorAll(".slide")[2];
+const scrlCheck = () => scrl.classList.toggle("on", stage.classList.contains("show") && lastSlide.querySelector(".card").getBoundingClientRect().top > innerHeight - 20); // 회신 카드가 보이기 시작하면 숨김
+addEventListener("scroll", scrlCheck, {passive:true}); addEventListener("resize", scrlCheck);
 function openEnv(){
   if (box.classList.contains("opening")) return;
   box.classList.add("opening"); swish(); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
   document.getElementById("hint").style.opacity = 0;
-  setTimeout(() => { box.classList.add("opened"); hold.style.display = "none"; stage.classList.add("show"); scrollTo(0,0); setTimeout(() => scrl.classList.add("on"), 700); }, 2700);
+  setTimeout(() => { box.classList.add("opened"); hold.style.display = "none"; stage.classList.add("show"); scrollTo(0,0); setTimeout(scrlCheck, 700); }, 2700);
 }
 document.getElementById("bow").onclick = openEnv;
 document.querySelector(".env").onclick = openEnv;
@@ -364,7 +369,8 @@ function setLang(l){
   $("c2ym").textContent = t.ym(); $("c2d").textContent = t.days(V.from, V.to, w); $("c2name").textContent = V[l];
   $("c2ad").innerHTML = l === "ko" ? V.addr : `${V.addrEn}<span>${V.addr}</span>`;
   $("c2map").href = l === "ko" ? V.naver : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(V.addrEn);
-  if ($("pickd")) $("pickd").textContent = pick.day ? t.full(pick.day, w) : V[l];
+  $("pickd").textContent = pick.day ? t.full(pick.day, w) : t.e[0]; $("pickd").classList.toggle("ask", !pick.day);
+  $("askt").textContent = pick.slot ? "" : t.e[1]; $("askt").hidden = !!pick.slot;
   document.querySelectorAll("#days button").forEach(b => b.setAttribute("aria-label", t.full(+b.textContent, w)));
   document.querySelectorAll("#slots button").forEach(b => b.textContent = t.slot(b.dataset.hm));
   if ($("msg")) $("msg").textContent = "";
@@ -379,9 +385,9 @@ const open = id => { const st = $(id); if (st.classList.contains("on")) return; 
   setTimeout(() => st.scrollIntoView({block:"nearest", behavior:"smooth"}), 450); };
 const daysEl = $("days");
 for (let d=V.from; d<=V.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.textContent = d;
-  b.onclick = () => { one(daysEl,b); pick.day = d; $("pickd").textContent = T().full(d, w); open("s2"); }; daysEl.appendChild(b); }
+  b.onclick = () => { one(daysEl,b); pick.day = d; $("pickd").textContent = T().full(d, w); $("pickd").classList.remove("ask"); open("s2"); }; daysEl.appendChild(b); }
 const slotsEl = $("slots");
-SLOTS.forEach(hm => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.dataset.hm = hm; b.onclick = () => { one(slotsEl,b); pick.slot = hm; open("s3"); }; slotsEl.appendChild(b); });
+SLOTS.forEach(hm => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.dataset.hm = hm; b.onclick = () => { one(slotsEl,b); pick.slot = hm; $("askt").hidden = true; open("s3"); }; slotsEl.appendChild(b); });
 const setG = n => { n = Math.max(0, Math.min(MAXG, n)); pick.guests = String(n); $("gn").textContent = n; $("gm").disabled = n === 0; $("gp").disabled = n === MAXG; };
 $("gm").onclick = () => setG(+pick.guests - 1); $("gp").onclick = () => setG(+pick.guests + 1); setG(0);
 $("more").onclick = () => $("pv").classList.toggle("on");

@@ -173,6 +173,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .lang button{padding:5px 8px;border:0;border-radius:10px;background:none;color:var(--mute);font-family:Pretendard,sans-serif;font-size:11.5px;cursor:pointer}
 .lang button.on{background:rgba(233,237,246,.14);color:#fff}
 :lang(zh) body,:lang(zh) .c3 input{font-family:"Gowun Batang","Songti SC","Noto Serif SC","Source Han Serif SC",serif}
+:lang(zh-TW) body,:lang(zh-TW) .c3 input{font-family:"Gowun Batang","Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif}
 :lang(ja) body,:lang(ja) .c3 input{font-family:"Gowun Batang","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
 .c1 .date{font-family:"Gowun Batang",serif;font-size:17px;font-weight:700;letter-spacing:.02em}
 :lang(en) .c1 .date{font-family:Cinzel,serif;font-size:18px;font-weight:400;text-transform:uppercase}
@@ -187,7 +188,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 </head>
 <body>
 <div class="dev" id="dev">초안</div>
-<nav class="lang" id="lang" aria-label="Language"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></nav>
+<nav class="lang" id="lang" aria-label="Language"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">简体</button><button data-l="tw">繁體</button><button data-l="ja">日本語</button></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gsv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4bdd2"/></linearGradient>
   <symbol id="star" viewBox="0 0 26 28"><path d="M13 0 L14.6 12 L26 14 L14.6 16 L13 28 L11.4 16 L0 14 L11.4 12 Z" fill="url(#gsv)"/></symbol></defs></svg>
 
@@ -269,10 +270,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 /* ── 설정: 여기만 고치면 됩니다 ───────────────────── */
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbz27hHt7Qq6cCRc0SNiFfJaXcEIJDN8Dyp7PDHSFLdPaLQi2oKZsIxqFtq5QNYn6iTV/exec"; // 구글 Apps Script 웹앱 URL (apps-script/사용법.txt). 비어 있으면 미리보기(초안) 모드
 const VENUES = {
-  doremi:{ko:"성수 도레미약국", en:"Doremi Pharmacy", zh:"圣水 Doremi 药房", ja:"聖水 ドレミ薬局", from:18, to:24,
+  doremi:{ko:"성수 도레미약국", en:"Doremi Pharmacy", zh:"圣水 Doremi 药房", tw:"聖水 Doremi 藥局", ja:"聖水 ドレミ薬局", from:18, to:24,
     addr:"서울 성동구 성수이로 75", addrEn:"75 Seongsui-ro, Seongdong-gu, Seoul",
     naver:"https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%8F%84%EB%A0%88%EB%AF%B8%EC%95%BD%EA%B5%AD"},
-  hon:{ko:"성수 혼약국", en:"Hon Pharmacy", zh:"圣水 Hon 药房", ja:"聖水 ホン薬局", from:25, to:29,
+  hon:{ko:"성수 혼약국", en:"Hon Pharmacy", zh:"圣水 Hon 药房", tw:"聖水 Hon 藥局", ja:"聖水 ホン薬局", from:25, to:29,
     addr:"서울 성동구 연무장길 60 제5동 1층", addrEn:"1F, Bldg 5, 60 Yeonmujang-gil, Seongdong-gu, Seoul",
     naver:"https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2060"}
 };
@@ -341,6 +342,13 @@ const L = {
     pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、同行人数<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
     e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意收集及使用个人信息","发送失败，请稍后再试"],
     save:"保存入场券", cal:"添加到日历", after:"请在现场出示此入场券。<br>到访前我们会先与您联系。" },
+  tw:{ W:["日","一","二","三","四","五","六"], hint:"請解開緞帶", bow:"解開緞帶", map:"開啟地圖",
+    range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
+    full:(d,w)=>`12月${d}日 週${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}點 – ${b}點` : `下午${a-12}點 – ${b-12}點`;},
+    name:"姓名或藝名", phone:"聯絡電話（本人或經紀人）", plus1:"同行人數", agree:"同意蒐集及使用個人資料", more:"查看", go:"送出回覆", sending:"傳送中",
+    pv:"蒐集項目：姓名（藝名）、聯絡電話、到訪日期與時間、同行人數<br>使用目的：確認到訪日程並與您聯繫<br>保存期限：活動結束後1個月內銷毀<br>您可以不同意，但將無法線上回覆。<br><u>關閉</u>",
+    e:["請選擇日期","請選擇時間","請填寫姓名","請確認聯絡電話","請勾選同意蒐集及使用個人資料","傳送失敗，請稍後再試"],
+    save:"儲存入場券", cal:"加入行事曆", after:"請於現場出示此入場券。<br>到訪前我們會先與您聯繫。" },
   ja:{ W:["日","月","火","水","木","金","土"], hint:"リボンをほどいてください", bow:"リボンをほどく", map:"地図を開く",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `午前${a}時 – ${b}時` : `午後${a-12}時 – ${b-12}時`;},
@@ -350,7 +358,8 @@ const L = {
     save:"招待券を保存", cal:"カレンダーに追加", after:"当日、この招待券をご提示ください。<br>ご来場前にこちらからご連絡いたします。" }
 };
 const qs = new URLSearchParams(location.search);
-let lang = qs.get("lang") || (navigator.language || "ko").slice(0,2); if (!L[lang]) lang = "en";
+const nl = (navigator.language || "ko").toLowerCase(); // 대만·홍콩·마카오는 번체
+let lang = qs.get("lang") || (/^zh-(tw|hk|mo)|hant/.test(nl) ? "tw" : nl.slice(0,2)); if (!L[lang]) lang = "en";
 const T = () => L[lang];
 const w = d => T().W[new Date(YEAR,MONTH,d).getDay()];
 const pick = {day:null, slot:null, guests:"0"};
@@ -360,7 +369,7 @@ const $ = id => document.getElementById(id);
 
 function setLang(l){
   lang = l; const t = T();
-  root.lang = {ko:"ko", en:"en", zh:"zh-CN", ja:"ja"}[l];
+  root.lang = {ko:"ko", en:"en", zh:"zh-CN", tw:"zh-TW", ja:"ja"}[l];
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
   document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t[el.dataset.t]);
   document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t[el.dataset.tp]);

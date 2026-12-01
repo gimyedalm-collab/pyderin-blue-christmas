@@ -310,28 +310,28 @@ const L = {
     range:(f,t)=>`${Y}년 12월 ${f}일 – ${t}일`, ym:()=>`${Y}년 12월`, days:(f,t,w)=>`${f}일 (${w(f)}) – ${t}일 (${w(t)})`,
     full:(d,w)=>`12월 ${d}일 ${w(d)}요일`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `오전 ${a}시 – ${b}시` : `오후 ${a-12}시 – ${b-12}시`;},
     name:"이름 또는 활동명", phone:"연락처 (본인 또는 매니저)", plus1:"동반 인원", agree:"개인정보 수집 동의", more:"보기", go:"회신 보내기", sending:"보내는 중",
-    pv:"수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 여부<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u>",
+    pv:"수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 인원<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u>",
     e:["날짜를 골라 주세요","시간을 골라 주세요","이름을 적어 주세요","연락처를 다시 확인해 주세요","개인정보 동의에 체크해 주세요","보내지 못했어요. 잠시 뒤 다시 눌러 주세요"],
     save:"초대권 저장", cal:"캘린더에 추가", after:"현장에서 이 초대권을 보여 주세요.<br>방문 전, 저희가 먼저 연락드릴게요." },
   en:{ W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], hint:"Untie the ribbon", bow:"Untie the ribbon", map:"Open map",
     range:(f,t)=>`${f} – ${t} December ${Y}`, ym:()=>`December ${Y}`, days:(f,t,w)=>`${w(f)} ${f} – ${w(t)} ${t}`,
     full:(d,w)=>`${w(d)}, ${d} December`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `${a} AM – ${b} PM` : `${a-12} – ${b-12} PM`;},
     name:"Name or stage name", phone:"Phone (yours or your manager’s)", plus1:"Guests", agree:"I agree to the privacy terms", more:"View", go:"Send reply", sending:"Sending",
-    pv:"We collect: name (or stage name), phone number, visit date and time, and whether a guest joins you.<br>Purpose: confirming your visit and contacting you about it.<br>Retention: deleted within one month after the event.<br>You may decline, but then we can’t take your reply online.<br><u>Close</u>",
+    pv:"We collect: name (or stage name), phone number, visit date and time, and number of guests.<br>Purpose: confirming your visit and contacting you about it.<br>Retention: deleted within one month after the event.<br>You may decline, but then we can’t take your reply online.<br><u>Close</u>",
     e:["Please choose a date","Please choose a time","Please enter your name","Please check the phone number","Please agree to the privacy terms","Couldn’t send. Please try again in a moment."],
     save:"Save pass", cal:"Add to calendar", after:"Please show this pass at the door.<br>We’ll be in touch before your visit." },
   zh:{ W:["日","一","二","三","四","五","六"], hint:"请解开丝带", bow:"解开丝带", map:"打开地图",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日 周${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}点 – ${b}点` : `下午${a-12}点 – ${b-12}点`;},
-    name:"姓名或艺名", phone:"联系电话（本人或经纪人）", plus1:"同行人数", agree:"同意收集个人信息", more:"查看", go:"发送回复", sending:"发送中",
-    pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、是否有同行者<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
-    e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意个人信息收集","发送失败，请稍后再试"],
+    name:"姓名或艺名", phone:"联系电话（本人或经纪人）", plus1:"同行人数", agree:"同意收集及使用个人信息", more:"查看", go:"提交回复", sending:"发送中",
+    pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、同行人数<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
+    e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意收集及使用个人信息","发送失败，请稍后再试"],
     save:"保存入场券", cal:"添加到日历", after:"请在现场出示此入场券。<br>到访前我们会先与您联系。" },
   ja:{ W:["日","月","火","水","木","金","土"], hint:"リボンをほどいてください", bow:"リボンをほどく", map:"地図を開く",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `午前${a}時 – ${b}時` : `午後${a-12}時 – ${b-12}時`;},
-    name:"お名前または活動名", phone:"連絡先（ご本人またはマネージャー）", plus1:"同伴人数", agree:"個人情報の収集に同意する", more:"詳細", go:"返信する", sending:"送信中",
-    pv:"収集項目：お名前（活動名）、連絡先、ご来場日時、同伴の有無<br>利用目的：ご来場日程の確認とご案内<br>保管期間：イベント終了後1か月以内に破棄<br>同意されない場合、オンラインでのご返信はできません。<br><u>閉じる</u>",
+    name:"お名前または活動名", phone:"連絡先（ご本人またはマネージャー）", plus1:"同伴人数", agree:"個人情報の収集・利用に同意します", more:"詳細", go:"返信する", sending:"送信中",
+    pv:"収集項目：お名前（活動名）、連絡先、ご来場日時、同伴人数<br>利用目的：ご来場日程の確認とご案内<br>保管期間：イベント終了後1か月以内に破棄<br>同意いただけない場合、オンラインでのご返信は承れません。<br><u>閉じる</u>",
     e:["日付をお選びください","時間をお選びください","お名前をご入力ください","連絡先をご確認ください","個人情報の同意にチェックしてください","送信できませんでした。しばらくしてからもう一度お試しください"],
     save:"招待券を保存", cal:"カレンダーに追加", after:"当日、この招待券をご提示ください。<br>ご来場前にこちらからご連絡いたします。" }
 };
@@ -420,7 +420,8 @@ async function passPNG(){
   const g = x.createLinearGradient(0,0,0,H2); g.addColorStop(0,"#0a2266"); g.addColorStop(.35,"#071c59"); g.addColorStop(.7,"#061643"); g.addColorStop(1,"#040e2d");
   x.fillStyle = g; x.fillRect(0,0,W2,H2); x.globalAlpha = .05; x.fillStyle = "#fff"; for (let i=0;i<W2;i+=7) x.fillRect(i,0,1,H2); x.globalAlpha = 1;
   x.strokeStyle = "rgba(200,210,235,.35)"; x.lineWidth = 2; x.strokeRect(36,36,W2-72,H2-72); x.strokeStyle = "rgba(200,210,235,.15)"; x.strokeRect(48,48,W2-96,H2-96);
-  const t = (txt, y, font, ls=0, col="#e9edf6") => { x.font = font; x.textAlign = "center"; x.letterSpacing = ls+"px"; x.fillStyle = col; x.fillText(txt, W2/2, y); };
+  const FF = getComputedStyle(document.body).fontFamily;
+  const t = (txt, y, font, ls=0, col="#e9edf6") => { x.font = font.replace("'Gowun Batang'", FF); x.textAlign = "center"; x.letterSpacing = ls+"px"; x.fillStyle = col; x.fillText(txt, W2/2, y); };
   const logo = await loadImg("logo-white.png");
   if (logo){ const lw = 210, lh = lw*173/600, tc = document.createElement("canvas"); tc.width = lw; tc.height = lh; const tx = tc.getContext("2d");
     tx.drawImage(logo,0,0,lw,lh); tx.globalCompositeOperation = "source-in"; tx.fillStyle = "#dfe4ef"; tx.fillRect(0,0,lw,lh); x.drawImage(tc,(W2-lw)/2,150); }
@@ -447,7 +448,7 @@ function addCal(){
   const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
   const start = new Date(Date.UTC(YEAR, MONTH, last.day, h-9)), end = new Date(Date.UTC(YEAR, MONTH, last.day, h2-9));
   const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PYDERIN//Blue Christmas//KO","BEGIN:VEVENT",`UID:${last.serial}@pyderin-blue-christmas`,`DTSTAMP:${z(new Date())}`,
-    `DTSTART:${z(start)}`,`DTEND:${z(end)}`,"SUMMARY:PYDERIN The Blue Christmas",`LOCATION:${V.ko} ${V.addr}`,`DESCRIPTION:초대권 NO. ${last.serial}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    `DTSTART:${z(start)}`,`DTEND:${z(end)}`,"SUMMARY:PYDERIN The Blue Christmas",`LOCATION:${lang==="ko" ? V.ko+" "+V.addr : V.en+", "+V.addrEn}`,`DESCRIPTION:PASS NO. ${last.serial}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   saveFile(new Blob([ics], {type:"text/calendar"}), "PYDERIN_BlueChristmas.ics");
 }
 

@@ -162,6 +162,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .devnote{margin-top:6px;font-family:Pretendard,sans-serif;font-size:12px;color:#ffd36e}
 .hint{margin-top:16px;color:var(--mute);transition:opacity .4s}
 .show .hint{display:none}
+.scrl{position:fixed;left:0;right:0;bottom:0;padding:30px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(4,14,45,0),rgba(4,14,45,.9) 55%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font:500 10px Cinzel,serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--mute);opacity:0;pointer-events:none;transition:opacity .6s}
+.scrl.on{opacity:.9}
+.scrl i{width:1px;height:24px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:drip 1.9s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .lang{position:fixed;top:10px;right:10px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:14px;background:rgba(4,14,45,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .lang button{padding:5px 8px;border:0;border-radius:10px;background:none;color:var(--mute);font-family:Pretendard,sans-serif;font-size:11.5px;cursor:pointer}
 .lang button.on{background:rgba(233,237,246,.14);color:#fff}
@@ -254,6 +259,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
     </form></div></div>
   </div></div>
 </main>
+<div class="scrl" id="scrl" aria-hidden="true">Scroll<i></i></div>
 <div class="foot-logo"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="caps">The Blue Christmas · MMXXVI · Seongsu</div></div>
 
 <script>
@@ -289,11 +295,14 @@ function swish(){ try{
 
 // 봉투 열기 → 카드 세트
 const box = document.getElementById("box"), stage = document.getElementById("stage"), hold = document.getElementById("hold");
+// 카드 연 뒤 아래 안내, 조금이라도 내리면 사라짐
+const scrl = document.getElementById("scrl");
+addEventListener("scroll", () => { if (scrollY > 40) scrl.classList.remove("on"); }, {passive:true});
 function openEnv(){
   if (box.classList.contains("opening")) return;
   box.classList.add("opening"); swish(); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
   document.getElementById("hint").style.opacity = 0;
-  setTimeout(() => { box.classList.add("opened"); hold.style.display = "none"; stage.classList.add("show"); scrollTo(0,0); }, 2700);
+  setTimeout(() => { box.classList.add("opened"); hold.style.display = "none"; stage.classList.add("show"); scrollTo(0,0); setTimeout(() => scrl.classList.add("on"), 700); }, 2700);
 }
 document.getElementById("bow").onclick = openEnv;
 document.querySelector(".env").onclick = openEnv;

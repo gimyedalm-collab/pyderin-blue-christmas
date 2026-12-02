@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Blue Christmas · PYDERIN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#061643">
+<meta property="og:title" content="The Blue Christmas · PYDERIN">
+<meta property="og:image" content="https://invite.pyderin.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="You are cordially invited. 12.18 – 12.29, 성수">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Marcellus&family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{ --v1:#071c59; --v2:#061643; --v3:#040e2d; --ink:#e9edf6; --mute:#a3add0; --line:rgba(200,210,235,.3); --ease:cubic-bezier(.22,1,.36,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Gowun Batang",serif;color:var(--ink);word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(90% 60% at 50% 35%,#0b2370 0%,var(--v2) 55%,var(--v3) 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px)}
+.sv{color:transparent;background:linear-gradient(180deg,#ffffff 0%,#e4e9f4 45%,#b4bdd2 100%);-webkit-background-clip:text;background-clip:text}
+.caps{font-family:Marcellus,serif;font-size:12px;letter-spacing:.08em;line-height:1.75;text-transform:uppercase}
+.cz{font-family:Cinzel,serif;letter-spacing:.03em}
+.scr{font-family:"Pinyon Script",cursive;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+.logo{display:block;background:currentColor;-webkit-mask:url(assets/logo-white.png) center/contain no-repeat;mask:url(assets/logo-white.png) center/contain no-repeat;aspect-ratio:600/173}
+.star{display:block;width:22px;height:24px;margin:20px auto}
+.rule{width:36px;height:1px;margin:18px auto;background:#c8d0e2;opacity:.8}
+.velvet{background:linear-gradient(180deg,#0a2266 0%,#071c59 30%,#061643 65%,#040e2d 100%);box-shadow:0 40px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(200,210,235,.14)}
+.frame::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:16px;border:1px solid rgba(200,210,235,.12);pointer-events:none}
+.ribbon{background:linear-gradient(180deg,#e9edf6 0 1.5px,#020c40 1.5px,#06225f 22%,#17458f 44%,#0b2a6c 58%,#021252 78%,#01052c calc(100% - 1.5px),#e9edf6 calc(100% - 1.5px));box-shadow:0 4px 10px rgba(0,0,0,.4)}
+
+/* ── 무대 ── */
+.stage{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 24px}
+.box{position:relative;width:330px;height:640px;transform:scale(var(--efit,1));transform-origin:center}
+.hold{width:100%;height:calc(640px * var(--efit,1));display:flex;justify-content:center;align-items:center}
+
+/* 봉투 */
+.env{position:absolute;inset:0;z-index:5;transition:transform 1s cubic-bezier(.6,0,.3,1) 1.9s,opacity .8s ease 2.1s}
+.env .back,.env .front,.env .flap{position:absolute;inset:0}
+.env .back{border-radius:3px}
+.env .card-peek{position:absolute;left:14px;right:14px;top:14px;bottom:14px;border-radius:2px;transition:transform 1.1s cubic-bezier(.6,0,.3,1) 1s;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:70px;text-align:center}
+.env .front{z-index:2;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%);border-radius:3px;
+  background:linear-gradient(180deg,#0a2266 0%,#071c59 40%,#05123a 100%);box-shadow:inset 0 0 0 1px rgba(200,210,235,.14)}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.7%,rgba(0,0,0,.25) 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.7%,rgba(0,0,0,.25) 50%,transparent 50.4%)}
+.env .flap{z-index:3;transform-origin:50% 0;transition:transform .8s var(--ease) .55s,z-index 0s .95s;transform-style:preserve-3d}
+.env .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 42%);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(180deg,#0c2672,#081b57);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.env .flap i+i{transform:rotateX(180deg);background:linear-gradient(180deg,#061643,#0a2266)}
+.env .addr{position:absolute;left:0;right:0;bottom:70px;z-index:3;text-align:center}
+.env .addr .logo{width:84px;margin:0 auto;color:#dfe4ef}
+.env .addr .scr{margin-top:14px;font-size:44px}
+.env .addr .caps{margin-top:4px}
+.band{position:absolute;left:-8px;right:-8px;top:40%;height:30px;margin-top:-15px;z-index:6;display:flex;pointer-events:none}
+.band i{flex:1;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .7s ease .15s}
+.bow{position:absolute;left:50%;top:40%;width:146px;z-index:7;transform:translate(-50%,-22%);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5));cursor:pointer;
+  transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .6s ease .2s;-webkit-tap-highlight-color:transparent}
+.box:not(.opening) .bow{animation:nudge 2.6s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,80%,100%{transform:translate(-50%,-22%)}88%{transform:translate(-50%,-22%) rotate(-4deg)}94%{transform:translate(-50%,-22%) rotate(3deg)}}
+.box.opening .bow{transform:translate(-50%,-22%) translateY(-150%) rotate(-12deg) scale(.85);opacity:0;pointer-events:none}
+.box.opening .band i:first-child{transform:translateX(-110%);opacity:0}
+.box.opening .band i:last-child{transform:translateX(110%);opacity:0}
+.box.opening .env .flap{transform:rotateX(180deg);z-index:0}
+.box.opening .env .card-peek{transform:translateY(-62%)}
+.box.opening .env{transform:translateY(120%);opacity:0}
+.box.opened .env,.box.opened .band,.box.opened .bow{display:none}
+
+/* 카드 묶음 (세로 스크롤) */
+.deck{display:none;width:100%}
+.deck .track{display:flex;flex-direction:column;align-items:center;gap:56px;padding:8px 0 90px}
+.card{position:relative;width:330px;height:640px;zoom:var(--fit,1);border-radius:3px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 28px 40px}
+.slide{display:flex;justify-content:center;width:100%;opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.slide.in{opacity:1;transform:none}
+.show .deck{display:block}
+.show.stage{justify-content:flex-start;padding-top:36px}
+.foot-logo{display:none;text-align:center;padding-bottom:70px}
+.show ~ .foot-logo{display:block}
+.foot-logo .logo{width:60px;margin:0 auto 8px;color:#5d6a92}
+.foot-logo .caps{color:#5d6a92}
+
+/* 카드 1: 초대장 */
+.c1{justify-content:center}
+.c1 .the{font-size:13px;letter-spacing:.08em;margin-top:22px}
+.c1 .b{font-size:72px;margin-top:-2px}
+.c1 .ch{font-size:34px;font-weight:500;margin-top:-6px}
+.c1 .date{margin-top:4px;font-size:18px}
+/* 카드 2: 안내 */
+.c2 .ttl{font-size:46px}
+.c2 .v{margin-top:4px}
+.c2 .v .d{font-size:24px;font-weight:500}
+.c2 .v b{display:block;margin-top:8px;font-size:18px}
+.c2 .v .ad{margin-top:4px;font-family:Pretendard,sans-serif;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.c2 .v a{display:inline-block;margin-top:8px;font-family:Pretendard,sans-serif;font-size:12.5px;color:var(--ink);text-underline-offset:3px;position:relative;z-index:1}
+.c2 .foot{margin-top:auto;padding-top:10px}
+/* 카드 3: 회신 */
+.c3{text-align:center;align-items:stretch;padding:30px 26px 26px}
+.c3 .ttl{text-align:center;font-size:40px}
+.c3 .sub{text-align:center;margin-top:2px}
+.lbl{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c9d1e6;white-space:nowrap}
+.lbl::before,.lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+.lbl small{font-family:"Gowun Batang",serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:-4px}
+.chips{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.chip{border:1px solid transparent;border-radius:999px;background:none;color:var(--ink);font-family:Cinzel,serif;cursor:pointer;line-height:1.15;transition:border-color .25s,background .25s}
+.chip.day{width:37px;padding:5px 0 4px;font-size:15px}
+.chip.day small{display:block;font-family:"Gowun Batang",serif;font-size:10.5px;color:var(--mute);margin-top:2px}
+.chip.t{flex:1 1 0;padding:7px 0;font-family:"Gowun Batang",serif;font-size:13px;white-space:nowrap}
+.chip.sel{border-color:#dfe5f3;background:rgba(233,237,246,.08);color:#fff}
+.chip.sel small{color:#c9d1e6}
+.chip.g{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;font-family:"Gowun Batang",serif;font-size:14px}
+.chip.g::before{content:"";width:9px;height:9px;border:1px solid #c9d1e6;border-radius:50%;transition:background .2s}
+.chip.g.sel{border-color:transparent;background:none}
+.chip.g.sel::before{background:#e9edf6;box-shadow:0 0 0 2px var(--v2) inset}
+.fill{display:flex;align-items:baseline;gap:10px;margin-top:4px;border-bottom:1px solid var(--line);text-align:left;transition:border-color .2s}
+.fill:focus-within{border-bottom-color:#c9d1e6}
+.fill span{flex:none;width:36px;font-family:Marcellus,serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.c3 input{display:block;width:100%;padding:9px 0 7px;border:0;border-radius:0;background:none;color:#fff;font-family:Pretendard,sans-serif;font-size:16px}
+.c3 input:focus{outline:none}
+.c3 input::placeholder{color:#5d6a95}
+.agree{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:var(--ink);cursor:pointer}
+.agree input{-webkit-appearance:none;appearance:none;width:14px!important;height:14px;margin:0!important;padding:0!important;flex:none;border:1px solid #c9d1e6;cursor:pointer;background:none center/10px no-repeat}
+.agree input:checked{background-color:#e9edf6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.5 8.6 2.6' fill='none' stroke='%23061643' stroke-width='1.6'/%3E%3C/svg%3E")}
+.more{display:block;margin:4px auto 0;font-family:Pretendard,sans-serif;font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;background:none;border:0;cursor:pointer}
+.c3{justify-content:flex-start;padding-top:112px}
+.c3 .ttl{position:absolute;top:34px;left:0;right:0}
+#d2{margin-top:6px}
+.pickd{min-height:18px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.ask{font-style:normal;letter-spacing:.02em;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:.95}}
+.step{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .5s ease}
+.step>div{overflow:hidden}
+.step.on{grid-template-rows:1fr;opacity:1}
+.c3 .step input:not([type=checkbox]){margin-top:4px;border-bottom:1px solid var(--line)}
+.c3 .step input:not([type=checkbox]):focus{border-bottom-color:#c9d1e6}
+.cnt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:14px}
+.cnt span{margin-right:4px;color:var(--ink)}
+.cnt button{width:30px;height:30px;border:1px solid #c9d1e6;border-radius:50%;background:none;color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.cnt button:disabled{opacity:.3}
+.cnt output{min-width:18px;font-family:Cinzel,serif;font-size:18px;text-align:center}
+.agree-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.agree-row .agree{margin:0}
+.agree-row .more{display:inline;margin:0}
+.pv{cursor:pointer;display:none;position:absolute;left:24px;right:24px;bottom:96px;z-index:2;padding:12px;background:#061643;border:1px solid var(--line);margin:0;font-family:Pretendard,sans-serif;font-size:12px;line-height:1.6;color:var(--mute)}
+.pv.on{display:block}
+.submit{margin-top:30px;width:100%;padding:13px;border:1px solid #dfe5f3;background:rgba(233,237,246,.04);color:#fff;font-family:"Gowun Batang",serif;font-size:15px;letter-spacing:.24em;cursor:pointer;transition:background .25s}
+.submit:active{background:rgba(233,237,246,.14)}
+.submit:disabled{opacity:.5}
+.msg{position:absolute;left:24px;right:24px;bottom:8px;font-family:Pretendard,sans-serif;font-size:12.5px;text-align:center;color:#ff9fb0}
+/* 완료 */
+.c4{justify-content:center}
+.c4 .scr{font-size:48px}
+.c4 .a1{margin-top:20px;font-size:26px;font-weight:500}
+.c4 .a3{font-size:17px;font-weight:700}
+.c4 .a4{margin-top:4px;font-size:14px;color:var(--mute)}
+.c4 .act{display:flex;gap:8px;margin-top:22px}
+.c4 .act button{padding:11px 14px;border:1px solid var(--line);background:none;color:var(--ink);font-family:"Gowun Batang",serif;font-size:13px;cursor:pointer}
+.c4 .after{margin-top:16px;font-size:13px;line-height:1.75;color:var(--mute)}
+.dev{position:fixed;top:10px;left:10px;z-index:30;font-family:Pretendard,sans-serif;font-size:11px;padding:3px 8px;border-radius:10px;background:#ffd36e;color:#3a2a00;font-weight:700}
+.devnote{margin-top:6px;font-family:Pretendard,sans-serif;font-size:12px;color:#ffd36e}
+.hint{margin-top:16px;color:var(--mute);transition:opacity .4s}
+.show .hint{display:none}
+.scrl{position:fixed;left:0;right:0;bottom:0;padding:30px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(4,14,45,0),rgba(4,14,45,.9) 55%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font:500 10px Cinzel,serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--mute);opacity:0;pointer-events:none;transition:opacity .6s}
+.scrl.on{opacity:.9}
+.scrl i{width:1px;height:24px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:drip 1.9s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.lang{position:fixed;top:10px;right:10px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:14px;background:rgba(4,14,45,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lang button{padding:5px 8px;border:0;border-radius:10px;background:none;color:var(--mute);font-family:Pretendard,sans-serif;font-size:11.5px;cursor:pointer}
+.lang button.on{background:rgba(233,237,246,.14);color:#fff}
+:lang(zh) body,:lang(zh) .c3 input{font-family:"Gowun Batang","Songti SC","Noto Serif SC","Source Han Serif SC",serif}
+:lang(zh-TW) body,:lang(zh-TW) .c3 input{font-family:"Gowun Batang","Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif}
+:lang(ja) body,:lang(ja) .c3 input{font-family:"Gowun Batang","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.c1 .date{font-family:"Gowun Batang",serif;font-size:17px;font-weight:700;letter-spacing:.02em}
+:lang(en) .c1 .date{font-family:Cinzel,serif;font-size:18px;font-weight:400;text-transform:uppercase}
+.c2 .v{margin:auto 0}
+.c2 .v .ym{font-size:14px;color:var(--mute);letter-spacing:.06em}
+.c2 .v .d{margin-top:6px;white-space:nowrap;font-size:22px;font-weight:700;font-family:"Gowun Batang",serif}
+.c2 .v b{font-size:20px}
+.c2 .v .ad{margin-top:6px}
+.c2 .v .ad span{display:block;font-size:11.5px;opacity:.8}
+.c2{justify-content:center}.c2 .v{margin:34px 0 0} /* 제목과 내용을 한 덩어리로 가운데(1번 카드처럼), 가운데 빈 공간 없앰 */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="invite.css?v=12">
+<link rel="stylesheet" href="postcard.css?v=15b">
+</head>
+<body>
+<div class="dev" id="dev">목업</div>
+<nav class="lang" id="lang" aria-label="Language"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">简体</button><button data-l="tw">繁體</button><button data-l="ja">日本語</button></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gsv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4bdd2"/></linearGradient>
+  <symbol id="star" viewBox="0 0 26 28"><path d="M13 0 L14.6 12 L26 14 L14.6 16 L13 28 L11.4 16 L0 14 L11.4 12 Z" fill="url(#gsv)"/></symbol></defs></svg>
+
+<main class="stage" id="stage">
+  <!-- 봉투 -->
+  <div class="hold" id="hold">
+    <div class="box" id="box">
+      <div class="env">
+        <div class="back velvet"></div>
+        <div class="card-peek velvet frame" id="openingCard"><div class="postcard-print"><img src="assets/poster.jpg" alt="The Blue Christmas 초대장"></div><div class="postcard-caption">THE BLUE CHRISTMAS · MMXXVI</div><span class="paper-edge"></span></div>
+        <div class="front"></div>
+        <div class="flap"><i></i><i></i></div>
+        <div class="addr"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="scr sv">Blue Christmas</div><div class="caps sv">By invitation only</div></div>
+      </div>
+      <button class="open-postcard" id="bow" type="button" aria-label="초대장 열기"></button>
+    </div>
+  </div>
+  <div class="hint" id="hint" data-t="hint"></div>
+
+  <!-- 카드 세트 -->
+  <div class="deck" id="deck"><div class="track">
+  <section class="chapter slide in" aria-label="피더린 블루 크리스마스 영상 초대장">
+    <div class="film-stage">
+      <div class="film-window">
+        <img class="film-poster" src="assets/poster.jpg" alt="눈 내리는 피더린 도레미·혼약국, The Blue Christmas">
+        <video id="arrival" class="film active" muted playsinline preload="auto" poster="assets/poster.jpg" aria-label="산타가 약국 안으로 걸어오는 영상"><source src="assets/approved-T.mp4" type="video/mp4"></video>
+        <video id="idle" class="film" muted playsinline preload="auto" loop aria-label="눈 내리는 약국과 산타의 잔동작"><source src="assets/idle-loop.mp4" type="video/mp4"></video>
+      </div>
+      <button id="playControl" class="play-control" type="button">영상 일시정지</button>
+      <a class="continue-link" href="#details">초대장 읽기 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="welcome" class="welcome"><span class="small-caps">You are cordially invited</span><p id="welcomeText">피더린 블루 크리스마스에<br>초대합니다.</p></div>
+  </section>
+<span id="c1date" hidden></span><span id="c1ven" hidden></span>
+    <div class="slide"><div class="sc"><div class="card velvet frame c2" id="details">
+      <div class="ttl scr sv">Details</div>
+      <div class="caps sv" style="margin-top:4px">The Blue Christmas</div>
+      <div class="rule"></div>
+      <div class="v">
+        <div class="ym" id="c2ym"></div>
+        <div class="d sv" id="c2d"></div>
+        <svg class="star"><use href="#star"/></svg>
+        <b id="c2name"></b>
+        <div class="ad" id="c2ad"></div>
+        <a id="c2map" target="_blank" rel="noopener" data-t="map"></a>
+      </div>
+
+    </div></div></div>
+
+    <div class="slide"><div class="sc"><form class="card velvet frame c3" id="rsvp" novalidate>
+      <div class="ttl scr sv">Kindly reply</div>
+      <div class="lbl">Date</div>
+      <div class="chips" id="days"></div>
+      <div class="pickd" id="pickd" aria-live="polite"></div>
+      <div class="step" id="s2" inert><div>
+        <div class="lbl">Time</div>
+        <div class="chips" id="slots"></div>
+        <div class="pickd ask" id="askt" aria-live="polite"></div>
+      </div></div>
+      <div class="step" id="s3" inert><div>
+        <div class="lbl">VIP</div>
+        <input name="name" required autocomplete="name" data-tp="name">
+        <input name="phone" type="tel" inputmode="tel" required autocomplete="tel" data-tp="phone">
+        <div class="cnt"><span data-t="plus1"></span><button type="button" id="gm" aria-label="−">−</button><output id="gn">0</output><button type="button" id="gp" aria-label="+">+</button></div>
+        <div class="agree-row"><label class="agree"><input type="checkbox" name="agree" required><span data-t="agree"></span></label><button type="button" class="more" id="more" data-t="more"></button></div>
+        <div class="pv" id="pv" data-t="pv"></div>
+        <button class="submit" type="submit" id="go" data-t="go"></button>
+      </div></div>
+      <div class="msg" id="msg" role="status"></div>
+    </form></div></div>
+  </div></div>
+</main>
+<div class="scrl" id="scrl" aria-hidden="true">Scroll<i></i></div>
+<div class="foot-logo"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="caps">The Blue Christmas · MMXXVI · Seongsu</div></div>
+
+<script>
+/* ── 설정: 여기만 고치면 됩니다 ───────────────────── */
+const ENDPOINT = ""; // 구글 Apps Script 웹앱 URL (apps-script/사용법.txt). 비어 있으면 미리보기(초안) 모드
+const VENUES = {
+  doremi:{ko:"성수 도레미약국", en:"Doremi Pharmacy", zh:"圣水 Doremi 药房", tw:"聖水 Doremi 藥局", ja:"聖水 ドレミ薬局", from:18, to:24,
+    addr:"서울 성동구 성수이로 75", addrEn:"75 Seongsui-ro, Seongdong-gu, Seoul",
+    naver:"https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EB%8F%84%EB%A0%88%EB%AF%B8%EC%95%BD%EA%B5%AD"},
+  hon:{ko:"성수 혼약국", en:"Hone Pharmacy", zh:"圣水 Hone 药房", tw:"聖水 Hone 藥局", ja:"聖水 ホン薬局", from:25, to:29,
+    addr:"서울 성동구 연무장길 60 제5동 1층", addrEn:"1F, Bldg 5, 60 Yeonmujang-gil, Seongdong-gu, Seoul",
+    naver:"https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2060"}
+};
+const AT = new URLSearchParams(location.search).get("at") === "hon" ? "hon" : "doremi"; // build.py가 페이지별로 고정
+const SLOTS = ["10-12","16-18"]; // 시작-끝 시(24시간). 오전 10~12시, 오후 4~6시
+const MAXG = 5; // 동반 최대 인원
+const YEAR = 2026, MONTH = 11; // 11 = 12월
+/* ─────────────────────────────────────────────── */
+
+// 화면 크기에 맞추기
+const root = document.documentElement;
+const fit = () => { root.style.setProperty("--efit", Math.min(1, (innerHeight-110)/520, (innerWidth-36)/330).toFixed(3)); root.style.setProperty("--fit", Math.min(1, (innerWidth-30)/330).toFixed(3)); };
+fit(); addEventListener("resize", fit);
+
+// 리본 '스르륵' (이때 한 번만)
+let AC = null;
+function swish(){ try{
+  AC = AC || new (window.AudioContext||window.webkitAudioContext)(); const a = AC, t = a.currentTime, n = Math.floor(.6*a.sampleRate), b = a.createBuffer(1,n,a.sampleRate), d = b.getChannelData(0);
+  for (let i=0;i<n;i++) d[i] = Math.random()*2-1; const s = a.createBufferSource(); s.buffer = b;
+  const f = a.createBiquadFilter(), g = a.createGain(); f.type = "bandpass"; f.Q.value = 1.1; f.frequency.setValueAtTime(3400,t); f.frequency.exponentialRampToValueAtTime(600,t+.55);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.08); g.gain.exponentialRampToValueAtTime(.001,t+.6); s.connect(f).connect(g).connect(a.destination); s.start(t);
+}catch(_){} }
+
+// 봉투 열기 → 카드 세트
+const box = document.getElementById("box"), stage = document.getElementById("stage"), hold = document.getElementById("hold");
+// 카드 연 뒤 아래 안내, 조금이라도 내리면 사라짐
+const scrl = document.getElementById("scrl");
+const lastSlide = document.querySelectorAll(".slide")[2];
+const scrlCheck = () => scrl.classList.toggle("on", stage.classList.contains("show") && lastSlide.querySelector(".card").getBoundingClientRect().top > innerHeight - 20); // 회신 카드가 보이기 시작하면 숨김
+addEventListener("scroll", scrlCheck, {passive:true}); addEventListener("resize", scrlCheck);
+function enterInvitation(){
+  if(stage.classList.contains("show")) return;
+  box.classList.add("opened"); hold.style.display="none"; stage.classList.add("show"); stage.classList.remove("revealing"); document.body.classList.remove("unwrapping");
+  scrollTo(0,0); window.dispatchEvent(new Event("invitationopen")); setTimeout(scrlCheck,700);
+}
+function openEnv(){ if(window.openPostcard)window.openPostcard(); }
+document.getElementById("bow").onclick=openEnv;
+document.querySelector(".env").onclick=openEnv;
+
+// 스크롤로 카드 하나씩 등장
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".slide").forEach(el => io.observe(el));
+
+// 언어
+const V = VENUES[AT], Y = YEAR;
+const previewNotes = {ko:"목업 · 실제 회신은 전송되지 않았습니다.",en:"Preview only · Your reply was not sent.",ja:"プレビュー · 返信は送信されていません。",zh:"仅供预览 · 回复未发送。",tw:"僅供預覽 · 回覆尚未送出。"};
+const L = {
+  ko:{ W:["일","월","화","수","목","금","토"], hint:"초대장을 열어 주세요", bow:"초대장 열기", map:"지도 열기",
+    range:(f,t)=>`${Y}년 12월 ${f}일 – ${t}일`, ym:()=>`${Y}년 12월`, days:(f,t,w)=>`${f}일 (${w(f)}) – ${t}일 (${w(t)})`,
+    full:(d,w)=>`12월 ${d}일 ${w(d)}요일`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `오전 ${a}시 – ${b}시` : `오후 ${a-12}시 – ${b-12}시`;},
+    name:"이름 또는 활동명", phone:"연락처 (본인 또는 매니저)", plus1:"동반 인원", agree:"개인정보 수집 동의", more:"보기", go:"회신 보내기", sending:"보내는 중",
+    pv:"수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 인원<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u>",
+    e:["날짜를 골라 주세요","시간을 골라 주세요","이름을 적어 주세요","연락처를 다시 확인해 주세요","개인정보 동의에 체크해 주세요","보내지 못했어요. 잠시 뒤 다시 눌러 주세요"],
+    save:"초대권 저장", cal:"캘린더에 추가", after:"현장에서 이 초대권을 보여 주세요.<br>방문 전, 저희가 먼저 연락드릴게요." },
+  en:{ W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], hint:"Open your invitation", bow:"Open invitation", map:"Open map",
+    range:(f,t)=>`${f} – ${t} December ${Y}`, ym:()=>`December ${Y}`, days:(f,t,w)=>`${w(f)} ${f} – ${w(t)} ${t}`,
+    full:(d,w)=>`${w(d)}, ${d} December`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `${a} AM – ${b} PM` : `${a-12} – ${b-12} PM`;},
+    name:"Name or stage name", phone:"Phone (yours or your manager’s)", plus1:"Guests", agree:"I agree to the privacy terms", more:"View", go:"Send reply", sending:"Sending",
+    pv:"We collect: name (or stage name), phone number, visit date and time, and number of guests.<br>Purpose: confirming your visit and contacting you about it.<br>Retention: deleted within one month after the event.<br>You may decline, but then we can’t take your reply online.<br><u>Close</u>",
+    e:["Please choose a date","Please choose a time","Please enter your name","Please check the phone number","Please agree to the privacy terms","Couldn’t send. Please try again in a moment."],
+    save:"Save pass", cal:"Add to calendar", after:"Please show this pass at the door.<br>We’ll be in touch before your visit." },
+  zh:{ W:["日","一","二","三","四","五","六"], hint:"请打开邀请函", bow:"打开邀请函", map:"打开地图",
+    range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
+    full:(d,w)=>`12月${d}日 周${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}点 – ${b}点` : `下午${a-12}点 – ${b-12}点`;},
+    name:"姓名或艺名", phone:"联系电话（本人或经纪人）", plus1:"同行人数", agree:"同意收集及使用个人信息", more:"查看", go:"提交回复", sending:"发送中",
+    pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、同行人数<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
+    e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意收集及使用个人信息","发送失败，请稍后再试"],
+    save:"保存入场券", cal:"添加到日历", after:"请在现场出示此入场券。<br>到访前我们会先与您联系。" },
+  tw:{ W:["日","一","二","三","四","五","六"], hint:"請打開邀請函", bow:"打開邀請函", map:"開啟地圖",
+    range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
+    full:(d,w)=>`12月${d}日 週${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}點 – ${b}點` : `下午${a-12}點 – ${b-12}點`;},
+    name:"姓名或藝名", phone:"聯絡電話（本人或經紀人）", plus1:"同行人數", agree:"同意蒐集及使用個人資料", more:"查看", go:"送出回覆", sending:"傳送中",
+    pv:"蒐集項目：姓名（藝名）、聯絡電話、到訪日期與時間、同行人數<br>使用目的：確認到訪日程並與您聯繫<br>保存期限：活動結束後1個月內銷毀<br>您可以不同意，但將無法線上回覆。<br><u>關閉</u>",
+    e:["請選擇日期","請選擇時間","請填寫姓名","請確認聯絡電話","請勾選同意蒐集及使用個人資料","傳送失敗，請稍後再試"],
+    save:"儲存入場券", cal:"加入行事曆", after:"請於現場出示此入場券。<br>到訪前我們會先與您聯繫。" },
+  ja:{ W:["日","月","火","水","木","金","土"], hint:"招待状を開いてください", bow:"招待状を開く", map:"地図を開く",
+    range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
+    full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `午前${a}時 – ${b}時` : `午後${a-12}時 – ${b-12}時`;},
+    name:"お名前または活動名", phone:"連絡先（ご本人またはマネージャー）", plus1:"同伴人数", agree:"個人情報の収集・利用に同意します", more:"詳細", go:"返信する", sending:"送信中",
+    pv:"収集項目：お名前（活動名）、連絡先、ご来場日時、同伴人数<br>利用目的：ご来場日程の確認とご案内<br>保管期間：イベント終了後1か月以内に破棄<br>同意いただけない場合、オンラインでのご返信は承れません。<br><u>閉じる</u>",
+    e:["日付をお選びください","時間をお選びください","お名前をご入力ください","連絡先をご確認ください","個人情報の同意にチェックしてください","送信できませんでした。しばらくしてからもう一度お試しください"],
+    save:"招待券を保存", cal:"カレンダーに追加", after:"当日、この招待券をご提示ください。<br>ご来場前にこちらからご連絡いたします。" }
+};
+const qs = new URLSearchParams(location.search);
+const nl = (navigator.language || "ko").toLowerCase(); // 대만·홍콩·마카오는 번체
+let lang = qs.get("lang") || (/^zh-(tw|hk|mo)|hant/.test(nl) ? "tw" : nl.slice(0,2)); if (!L[lang]) lang = "en";
+const T = () => L[lang];
+const w = d => T().W[new Date(YEAR,MONTH,d).getDay()];
+const pick = {day:null, slot:null, guests:"0"};
+let last = null;
+const ADMIT = n => "ADMIT " + ["ONE","TWO","THREE","FOUR","FIVE","SIX"][+n];
+const $ = id => document.getElementById(id);
+
+function setLang(l){
+  lang = l; const t = T();
+  root.lang = {ko:"ko", en:"en", zh:"zh-CN", tw:"zh-TW", ja:"ja"}[l];
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t[el.dataset.t]);
+  document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t[el.dataset.tp]);
+  $("bow").setAttribute("aria-label",t.bow);
+  $("c1date").textContent = t.range(V.from, V.to); $("c1ven").textContent = V.en;
+  $("c2ym").textContent = t.ym(); $("c2d").textContent = t.days(V.from, V.to, w); $("c2name").textContent = V[l];
+  $("c2ad").innerHTML = l === "ko" ? V.addr : `${V.addrEn}<span>${V.addr}</span>`;
+  $("c2map").href = l === "ko" ? V.naver : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(V.addrEn);
+  if ($("pickd")) { $("pickd").textContent = pick.day ? t.full(pick.day, w) : t.e[0]; $("pickd").classList.toggle("ask", !pick.day);
+  $("askt").textContent = pick.slot ? "" : t.e[1]; $("askt").hidden = !!pick.slot;
+  document.querySelectorAll("#days button").forEach(b => b.setAttribute("aria-label", t.full(+b.textContent, w)));
+  document.querySelectorAll("#slots button").forEach(b => b.textContent = t.slot(b.dataset.hm));
+  }
+  if ($("msg")) $("msg").textContent = "";
+  if (last) renderPass();
+  window.dispatchEvent(new Event("invitationlanguage"));
+  const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+}
+document.querySelectorAll("#lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+// 회신 카드: 날짜 → 시간 → 이름 순서로 열림
+const one = (box, btn) => { box.querySelectorAll(".chip").forEach(x => x.classList.remove("sel")); btn.classList.add("sel"); $("msg").textContent = ""; };
+const open = id => { const st = $(id); if (st.classList.contains("on")) return; st.classList.add("on"); st.inert=false;
+  setTimeout(() => st.scrollIntoView({block:"nearest", behavior:"smooth"}), 450); };
+const daysEl = $("days");
+for (let d=V.from; d<=V.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.textContent = d;
+  b.onclick = () => { one(daysEl,b); pick.day = d; $("pickd").textContent = T().full(d, w); $("pickd").classList.remove("ask"); open("s2"); }; daysEl.appendChild(b); }
+const slotsEl = $("slots");
+SLOTS.forEach(hm => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.dataset.hm = hm; b.onclick = () => { one(slotsEl,b); pick.slot = hm; $("askt").hidden = true; open("s3"); }; slotsEl.appendChild(b); });
+const setG = n => { n = Math.max(0, Math.min(MAXG, n)); pick.guests = String(n); $("gn").textContent = n; $("gm").disabled = n === 0; $("gp").disabled = n === MAXG; };
+$("gm").onclick = () => setG(+pick.guests - 1); $("gp").onclick = () => setG(+pick.guests + 1); setG(0);
+$("more").onclick = () => $("pv").classList.toggle("on");
+$("pv").onclick = () => $("pv").classList.remove("on");
+
+// 회신 보내기 → 초대권 카드
+const form = $("rsvp");
+form.onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(form), t = T(), msg = $("msg"), goBtn = $("go");
+  const err = !pick.day ? t.e[0] : !pick.slot ? t.e[1] : !f.get("name").trim() ? t.e[2]
+    : !/^[0-9+\-\s()]{9,}$/.test(f.get("phone")) ? t.e[3] : !f.get("agree") ? t.e[4] : "";
+  msg.textContent = err; if (err) return;
+  const data = { date:`${YEAR}-12-${String(pick.day).padStart(2,"0")}`, venue:V.ko, slot:L.ko.slot(pick.slot), name:f.get("name").trim(),
+    phone:f.get("phone").trim(), guests:pick.guests, lang, serial:(Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2,5)).toUpperCase() };
+  goBtn.disabled = true; goBtn.textContent = t.sending;
+  try{
+    window.mockupState.submissionCount++; // Local preview only; no network submission.
+    last = {...data, day:pick.day, hm:pick.slot};
+    renderPass();
+  }catch(_){ msg.textContent = t.e[5]; goBtn.disabled = false; goBtn.textContent = t.go; }
+};
+function renderPass(){
+  const t = T(), el = $("passCard") || $("rsvp");
+  el.outerHTML = `<div class="card velvet frame c4" id="passCard">
+    <div class="scr sv">With pleasure</div>
+    <div class="a1 cz sv">${ADMIT(last.guests)}</div><div class="caps sv num">No. ${last.serial}</div>
+    <svg class="star"><use href="#star"/></svg>
+    <div class="a3">${t.full(last.day, w)} · ${t.slot(last.hm)}</div><div class="a4">${V[lang]}</div>
+    <div class="rule"></div><div class="caps sv">${esc(last.name)}</div>
+    <div class="act"><button type="button" id="savePass">${t.save}</button><button type="button" id="addCal">${t.cal}</button></div>
+    <p class="after">${ENDPOINT ? t.after : ""}</p>
+    ${ENDPOINT ? "" : `<div class="devnote">${previewNotes[lang]}</div>`}</div>`;
+  $("savePass").onclick = async () => saveFile(await passPNG(), `PYDERIN_BlueChristmas_${last.serial}.png`);
+  $("addCal").onclick = addCal;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// 초대권 이미지 저장
+function loadImg(src){ return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+async function passPNG(){
+  await Promise.all(["500 40px Cinzel","20px Marcellus","700 40px 'Gowun Batang'","60px 'Pinyon Script'"].map(f => document.fonts.load(f).catch(()=>{})));
+  const W2 = 900, H2 = 1300, c = document.createElement("canvas"); c.width = W2; c.height = H2; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,0,H2); g.addColorStop(0,"#0a2266"); g.addColorStop(.35,"#071c59"); g.addColorStop(.7,"#061643"); g.addColorStop(1,"#040e2d");
+  x.fillStyle = g; x.fillRect(0,0,W2,H2); x.globalAlpha = .05; x.fillStyle = "#fff"; for (let i=0;i<W2;i+=7) x.fillRect(i,0,1,H2); x.globalAlpha = 1;
+  x.strokeStyle = "rgba(200,210,235,.35)"; x.lineWidth = 2; x.strokeRect(36,36,W2-72,H2-72); x.strokeStyle = "rgba(200,210,235,.15)"; x.strokeRect(48,48,W2-96,H2-96);
+  const FF = getComputedStyle(document.body).fontFamily;
+  const t = (txt, y, font, ls=0, col="#e9edf6") => { x.font = font.replace("'Gowun Batang'", FF); x.textAlign = "center"; x.letterSpacing = ls+"px"; x.fillStyle = col; x.fillText(txt, W2/2, y); };
+  const logo = await loadImg("assets/logo-white.png");
+  if (logo){ const lw = 210, lh = lw*173/600, tc = document.createElement("canvas"); tc.width = lw; tc.height = lh; const tx = tc.getContext("2d");
+    tx.drawImage(logo,0,0,lw,lh); tx.globalCompositeOperation = "source-in"; tx.fillStyle = "#dfe4ef"; tx.fillRect(0,0,lw,lh); x.drawImage(tc,(W2-lw)/2,150); }
+  t("With pleasure", 330, "96px 'Pinyon Script'");
+  t(ADMIT(last.guests), 450, "500 60px Cinzel", 4);
+  t(`NO. ${last.serial}`, 505, "26px Marcellus", 6, "#c9d1e6");
+  x.fillStyle = "#e9edf6"; x.beginPath(); const sx = W2/2, sy = 585; x.moveTo(sx,sy-26); x.lineTo(sx+3,sy-3); x.lineTo(sx+24,sy); x.lineTo(sx+3,sy+3); x.lineTo(sx,sy+26); x.lineTo(sx-3,sy+3); x.lineTo(sx-24,sy); x.lineTo(sx-3,sy-3); x.closePath(); x.fill();
+  t(T().full(last.day, w), 700, "700 50px 'Gowun Batang'");
+  t(T().slot(last.hm), 770, "700 38px 'Gowun Batang'", 0, "#c9d1e6");
+  t(V[lang], 840, "36px 'Gowun Batang'", 0, "#c9d1e6");
+  x.fillStyle = "rgba(200,210,235,.6)"; x.fillRect(W2/2-40, 905, 80, 2);
+  t(last.name, 990, "40px 'Gowun Batang'");
+  t("THE BLUE CHRISTMAS · MMXXVI · SEONGSU", 1120, "22px Marcellus", 6, "#c9d1e6");
+  return new Promise(r => c.toBlob(r, "image/png"));
+}
+function saveFile(blob, name){
+  const file = new File([blob], name, {type: blob.type});
+  if (navigator.canShare && navigator.canShare({files:[file]})) return navigator.share({files:[file]}).catch(()=>{});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function addCal(){
+  const [h, h2] = last.hm.split("-").map(Number);
+  const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const start = new Date(Date.UTC(YEAR, MONTH, last.day, h-9)), end = new Date(Date.UTC(YEAR, MONTH, last.day, h2-9));
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PYDERIN//Blue Christmas//KO","BEGIN:VEVENT",`UID:${last.serial}@pyderin-blue-christmas`,`DTSTAMP:${z(new Date())}`,
+    `DTSTART:${z(start)}`,`DTEND:${z(end)}`,"SUMMARY:PYDERIN The Blue Christmas",`LOCATION:${lang==="ko" ? V.ko+" "+V.addr : V.en+", "+V.addrEn}`,`DESCRIPTION:PASS NO. ${last.serial}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  saveFile(new Blob([ics], {type:"text/calendar"}), "PYDERIN_BlueChristmas.ics");
+}
+
+setLang(lang);
+if (ENDPOINT){ document.getElementById("dev").remove(); document.querySelectorAll("[data-dev]").forEach(e=>e.remove()); }
+</script>
+<script src="postcard.js?v=15b"></script>
+<script src="invite.js?v=14"></script>
+<script src="snow.js?v=12"></script>
+</body>
+</html>

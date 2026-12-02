@@ -32,3 +32,5 @@ body{background:#030f23}body::before{display:none}.velvet{background:#030f23;box
 
 /* First touch scroll moves the film immediately; no sticky hold/release. */
 .chapter.slide{min-height:0}.film-stage{position:relative;top:auto}.welcome{position:relative;inset:auto;padding:45px 20px 38px;background:#030f23}.film-window{mask-image:none;-webkit-mask-image:none;isolation:isolate}.film-window::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,#030f23,transparent 5%,transparent 93%,#030f23)}
+/* Approved color study: only the two sign insets change; original facade and film remain intact. */
+.sign-overlay{position:absolute;top:0;left:0;display:block;width:100%;height:auto;aspect-ratio:9/16;z-index:2;pointer-events:none;overflow:hidden}.sign-overlay>svg{overflow:hidden}.film-window::after{z-index:3}.film-window .play-control{z-index:4}

@@ -186,8 +186,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .c2{justify-content:center}.c2 .v{margin:34px 0 0} /* 제목과 내용을 한 덩어리로 가운데(1번 카드처럼), 가운데 빈 공간 없앰 */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="invite.css?v=12">
-<link rel="stylesheet" href="postcard.css?v=15b">
+<link rel="stylesheet" href="invite.css?v=16">
+<link rel="stylesheet" href="postcard.css?v=19">
 </head>
 <body>
 <div class="dev" id="dev">목업</div>
@@ -200,11 +200,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
   <div class="hold" id="hold">
     <div class="box" id="box">
       <div class="env">
-        <div class="back velvet"></div>
+        <div class="back velvet"></div><div class="rear-flap" aria-hidden="true"></div>
         <div class="card-peek velvet frame" id="openingCard"><div class="postcard-print"><img src="assets/poster.jpg" alt="The Blue Christmas 초대장"></div><div class="postcard-caption">THE BLUE CHRISTMAS · MMXXVI</div><span class="paper-edge"></span></div>
-        <div class="front"></div>
-        <div class="flap"><i></i><i></i></div>
-        <div class="addr"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="scr sv">Blue Christmas</div><div class="caps sv">By invitation only</div></div>
+        <div class="front"><svg class="pocket-seams" viewBox="0 0 330 442" preserveAspectRatio="none" aria-hidden="true"><path d="M0 442 L165 350 L330 442"/></svg></div>
+        <div class="flap"><i><svg class="flap-seam" viewBox="0 0 330 104" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L165 104 L330 0"/></svg></i><i></i></div>
+        <div class="addr"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="envelope-title"><span>The Blue</span><strong>CHRISTMAS</strong></div><div class="caps envelope-private">By invitation only</div></div>
       </div>
       <button class="open-postcard" id="bow" type="button" aria-label="초대장 열기"></button>
     </div>
@@ -304,7 +304,7 @@ const box = document.getElementById("box"), stage = document.getElementById("sta
 const scrl = document.getElementById("scrl");
 const lastSlide = document.querySelectorAll(".slide")[2];
 const scrlCheck = () => scrl.classList.toggle("on", stage.classList.contains("show") && lastSlide.querySelector(".card").getBoundingClientRect().top > innerHeight - 20); // 회신 카드가 보이기 시작하면 숨김
-addEventListener("scroll", scrlCheck, {passive:true}); addEventListener("resize", scrlCheck);
+new IntersectionObserver(entries=>{scrl.classList.toggle("on",stage.classList.contains("show") && !entries[0].isIntersecting && entries[0].boundingClientRect.top>0)}).observe(lastSlide); addEventListener("resize",scrlCheck);
 function enterInvitation(){
   if(stage.classList.contains("show")) return;
   box.classList.add("opened"); hold.style.display="none"; stage.classList.add("show"); stage.classList.remove("revealing"); document.body.classList.remove("unwrapping");
@@ -481,8 +481,8 @@ function addCal(){
 setLang(lang);
 if (ENDPOINT){ document.getElementById("dev").remove(); document.querySelectorAll("[data-dev]").forEach(e=>e.remove()); }
 </script>
-<script src="postcard.js?v=15b"></script>
+<script src="postcard.js?v=19"></script>
 <script src="invite.js?v=14"></script>
-<script src="snow.js?v=12"></script>
+<script src="snow.js?v=16"></script>
 </body>
 </html>

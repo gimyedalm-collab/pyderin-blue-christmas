@@ -26,7 +26,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .cz{font-family:Cinzel,serif;letter-spacing:.03em}
 .scr{font-family:"Pinyon Script",cursive;line-height:1}
 .num{font-variant-numeric:tabular-nums}
-.logo{display:block;background:currentColor;-webkit-mask:url(logo-white.png) center/contain no-repeat;mask:url(logo-white.png) center/contain no-repeat;aspect-ratio:600/173}
+.logo{display:block;background:currentColor;-webkit-mask:url(invitation-v21/assets/logo-white.png) center/contain no-repeat;mask:url(invitation-v21/assets/logo-white.png) center/contain no-repeat;aspect-ratio:600/173}
 .star{display:block;width:22px;height:24px;margin:20px auto}
 .rule{width:36px;height:1px;margin:18px auto;background:#c8d0e2;opacity:.8}
 .velvet{background:linear-gradient(180deg,#0a2266 0%,#071c59 30%,#061643 65%,#040e2d 100%);box-shadow:0 40px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(200,210,235,.14)}
@@ -186,9 +186,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .c2{justify-content:center}.c2 .v{margin:34px 0 0} /* 제목과 내용을 한 덩어리로 가운데(1번 카드처럼), 가운데 빈 공간 없앰 */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="invitation-v21/invite.css?v=21">
+<link rel="stylesheet" href="invitation-v21/postcard.css?v=21">
 </head>
 <body>
-<div class="dev" id="dev">초안</div>
+<div class="dev" id="dev">목업</div>
 <nav class="lang" id="lang" aria-label="Language"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">简体</button><button data-l="tw">繁體</button><button data-l="ja">日本語</button></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gsv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4bdd2"/></linearGradient>
   <symbol id="star" viewBox="0 0 26 28"><path d="M13 0 L14.6 12 L26 14 L14.6 16 L13 28 L11.4 16 L0 14 L11.4 12 Z" fill="url(#gsv)"/></symbol></defs></svg>
@@ -198,35 +200,33 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
   <div class="hold" id="hold">
     <div class="box" id="box">
       <div class="env">
-        <div class="back velvet"></div>
-        <div class="card-peek velvet frame" style="position:absolute"><div class="caps sv">You are cordially invited to</div><div class="cz sv" style="margin-top:22px;font-size:13px;letter-spacing:.08em">THE</div><div class="scr sv" style="font-size:72px">Blue</div></div>
-        <div class="front"></div>
-        <div class="flap"><i></i><i></i></div>
-        <div class="addr"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="scr sv">Blue Christmas</div><div class="caps sv">By invitation only</div></div>
+        <div class="back velvet"></div><div class="rear-flap" aria-hidden="true"></div>
+        <div class="card-peek velvet frame" id="openingCard"><div class="postcard-print"><img src="invitation-v21/assets/poster.jpg" alt="The Blue Christmas 초대장"><svg class="sign-overlay" viewBox="0 0 1080 1920" aria-hidden="true" focusable="false"><svg x="154" y="891" width="321" height="57" viewBox="134 773 281 53" preserveAspectRatio="none"><image href="invitation-v21/assets/sign-blue-approved.png" width="941" height="1672"/></svg><svg x="604" y="891" width="322" height="57" viewBox="524 773 283 53" preserveAspectRatio="none"><image href="invitation-v21/assets/sign-blue-approved.png" width="941" height="1672"/></svg></svg></div><div class="postcard-caption">THE BLUE CHRISTMAS · MMXXVI</div><span class="paper-edge"></span></div>
+        <div class="front"><svg class="pocket-seams" viewBox="0 0 330 442" preserveAspectRatio="none" aria-hidden="true"><path d="M0 442 L165 350 L330 442"/></svg></div>
+        <div class="flap"><i><svg class="flap-seam" viewBox="0 0 330 104" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L165 104 L330 0"/></svg></i><i></i></div>
+        <div class="addr"><span class="logo" role="img" aria-label="PYDERIN"></span><div class="envelope-title"><span>The Blue</span><strong>CHRISTMAS</strong></div><div class="caps envelope-private">By invitation only</div></div>
       </div>
-      <div class="band ribbon-wrap" aria-hidden="true"><i class="ribbon"></i><i class="ribbon"></i></div>
-      <img class="bow" id="bow" src="bow.png" alt="리본 풀기" role="button">
+      <button class="open-postcard" id="bow" type="button" aria-label="초대장 열기"></button>
     </div>
   </div>
   <div class="hint" id="hint" data-t="hint"></div>
 
   <!-- 카드 세트 -->
   <div class="deck" id="deck"><div class="track">
-    <div class="slide"><div class="sc"><div class="card velvet frame c1">
-      <div class="caps sv">You are cordially invited to</div>
-      <div class="the cz sv">THE</div>
-      <div class="b scr sv">Blue</div>
-      <div class="ch cz sv">CHRISTMAS</div>
-      <svg class="star"><use href="#star"/></svg>
-
-      <div class="date sv" id="c1date"></div>
-      <div class="rule"></div>
-      <div class="caps sv" id="c1ven"></div>
-      <div class="rule"></div>
-      <div class="caps sv">Pyderin</div>
-    </div></div></div>
-
-    <div class="slide"><div class="sc"><div class="card velvet frame c2">
+  <section class="chapter slide in" aria-label="피더린 블루 크리스마스 영상 초대장">
+    <div class="film-stage">
+      <div class="film-window">
+        <img class="film-poster" src="invitation-v21/assets/poster.jpg" alt="눈 내리는 피더린 도레미·혼약국, The Blue Christmas"><svg class="sign-overlay" viewBox="0 0 1080 1920" aria-hidden="true" focusable="false"><svg x="154" y="891" width="321" height="57" viewBox="134 773 281 53" preserveAspectRatio="none"><image href="invitation-v21/assets/sign-blue-approved.png" width="941" height="1672"/></svg><svg x="604" y="891" width="322" height="57" viewBox="524 773 283 53" preserveAspectRatio="none"><image href="invitation-v21/assets/sign-blue-approved.png" width="941" height="1672"/></svg></svg>
+        <video id="arrival" class="film active" muted playsinline preload="auto" poster="invitation-v21/assets/poster.jpg" aria-label="산타가 약국 안으로 걸어오는 영상"><source src="invitation-v21/assets/approved-T.mp4" type="video/mp4"></video>
+        <video id="idle" class="film" muted playsinline preload="auto" loop aria-label="눈 내리는 약국과 산타의 잔동작"><source src="invitation-v21/assets/idle-loop.mp4" type="video/mp4"></video>
+      </div>
+      <button id="playControl" class="play-control" type="button">영상 일시정지</button>
+      <a class="continue-link" href="#details">초대장 읽기 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="welcome" class="welcome"><span class="small-caps">You are cordially invited</span><p id="welcomeText">피더린 블루 크리스마스에<br>초대합니다.</p></div>
+  </section>
+<span id="c1date" hidden></span><span id="c1ven" hidden></span>
+    <div class="slide"><div class="sc"><div class="card velvet frame c2" id="details">
       <div class="ttl scr sv">Details</div>
       <div class="caps sv" style="margin-top:4px">The Blue Christmas</div>
       <div class="rule"></div>
@@ -246,12 +246,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
       <div class="lbl">Date</div>
       <div class="chips" id="days"></div>
       <div class="pickd" id="pickd" aria-live="polite"></div>
-      <div class="step" id="s2"><div>
+      <div class="step" id="s2" inert><div>
         <div class="lbl">Time</div>
         <div class="chips" id="slots"></div>
         <div class="pickd ask" id="askt" aria-live="polite"></div>
       </div></div>
-      <div class="step" id="s3"><div>
+      <div class="step" id="s3" inert><div>
         <div class="lbl">VIP</div>
         <input name="name" required autocomplete="name" data-tp="name">
         <input name="phone" type="tel" inputmode="tel" required autocomplete="tel" data-tp="phone">
@@ -286,7 +286,7 @@ const YEAR = 2026, MONTH = 11; // 11 = 12월
 
 // 화면 크기에 맞추기
 const root = document.documentElement;
-const fit = () => { root.style.setProperty("--efit", Math.min(1, (innerHeight-110)/640, (innerWidth-36)/330).toFixed(3)); root.style.setProperty("--fit", Math.min(1, (innerWidth-30)/330).toFixed(3)); };
+const fit = () => { root.style.setProperty("--efit", Math.min(1, (innerHeight-110)/520, (innerWidth-36)/330).toFixed(3)); root.style.setProperty("--fit", Math.min(1, (innerWidth-30)/330).toFixed(3)); };
 fit(); addEventListener("resize", fit);
 
 // 리본 '스르륵' (이때 한 번만)
@@ -304,15 +304,15 @@ const box = document.getElementById("box"), stage = document.getElementById("sta
 const scrl = document.getElementById("scrl");
 const lastSlide = document.querySelectorAll(".slide")[2];
 const scrlCheck = () => scrl.classList.toggle("on", stage.classList.contains("show") && lastSlide.querySelector(".card").getBoundingClientRect().top > innerHeight - 20); // 회신 카드가 보이기 시작하면 숨김
-addEventListener("scroll", scrlCheck, {passive:true}); addEventListener("resize", scrlCheck);
-function openEnv(){
-  if (box.classList.contains("opening")) return;
-  box.classList.add("opening"); swish(); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
-  document.getElementById("hint").style.opacity = 0;
-  setTimeout(() => { box.classList.add("opened"); hold.style.display = "none"; stage.classList.add("show"); scrollTo(0,0); setTimeout(scrlCheck, 700); }, 2700);
+new IntersectionObserver(entries=>{scrl.classList.toggle("on",stage.classList.contains("show") && !entries[0].isIntersecting && entries[0].boundingClientRect.top>0)}).observe(lastSlide); addEventListener("resize",scrlCheck);
+function enterInvitation(){
+  if(stage.classList.contains("show")) return;
+  box.classList.add("opened"); hold.style.display="none"; stage.classList.add("show"); stage.classList.remove("revealing"); document.body.classList.remove("unwrapping");
+  scrollTo(0,0); window.dispatchEvent(new Event("invitationopen")); setTimeout(scrlCheck,700);
 }
-document.getElementById("bow").onclick = openEnv;
-document.querySelector(".env").onclick = openEnv;
+function openEnv(){ if(window.openPostcard)window.openPostcard(); }
+document.getElementById("bow").onclick=openEnv;
+document.querySelector(".env").onclick=openEnv;
 
 // 스크롤로 카드 하나씩 등장
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
@@ -320,37 +320,37 @@ document.querySelectorAll(".slide").forEach(el => io.observe(el));
 
 // 언어
 const V = VENUES[AT], Y = YEAR;
-const NS = "[초안] 미리보기라 실제로 저장되지 않았어요";
+const previewNotes = {ko:"목업 · 실제 회신은 전송되지 않았습니다.",en:"Preview only · Your reply was not sent.",ja:"プレビュー · 返信は送信されていません。",zh:"仅供预览 · 回复未发送。",tw:"僅供預覽 · 回覆尚未送出。"};
 const L = {
-  ko:{ W:["일","월","화","수","목","금","토"], hint:"리본을 풀어 주세요", bow:"리본 풀기", map:"지도 열기",
+  ko:{ W:["일","월","화","수","목","금","토"], hint:"초대장을 열어 주세요", bow:"초대장 열기", map:"지도 열기",
     range:(f,t)=>`${Y}년 12월 ${f}일 – ${t}일`, ym:()=>`${Y}년 12월`, days:(f,t,w)=>`${f}일 (${w(f)}) – ${t}일 (${w(t)})`,
     full:(d,w)=>`12월 ${d}일 ${w(d)}요일`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `오전 ${a}시 – ${b}시` : `오후 ${a-12}시 – ${b-12}시`;},
     name:"이름 또는 활동명", phone:"연락처 (본인 또는 매니저)", plus1:"동반 인원", agree:"개인정보 수집 동의", more:"보기", go:"회신 보내기", sending:"보내는 중",
     pv:"수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 인원<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u>",
     e:["날짜를 골라 주세요","시간을 골라 주세요","이름을 적어 주세요","연락처를 다시 확인해 주세요","개인정보 동의에 체크해 주세요","보내지 못했어요. 잠시 뒤 다시 눌러 주세요"],
     save:"초대권 저장", cal:"캘린더에 추가", after:"현장에서 이 초대권을 보여 주세요.<br>방문 전, 저희가 먼저 연락드릴게요." },
-  en:{ W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], hint:"Untie the ribbon", bow:"Untie the ribbon", map:"Open map",
+  en:{ W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], hint:"Open your invitation", bow:"Open invitation", map:"Open map",
     range:(f,t)=>`${f} – ${t} December ${Y}`, ym:()=>`December ${Y}`, days:(f,t,w)=>`${w(f)} ${f} – ${w(t)} ${t}`,
     full:(d,w)=>`${w(d)}, ${d} December`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `${a} AM – ${b} PM` : `${a-12} – ${b-12} PM`;},
     name:"Name or stage name", phone:"Phone (yours or your manager’s)", plus1:"Guests", agree:"I agree to the privacy terms", more:"View", go:"Send reply", sending:"Sending",
     pv:"We collect: name (or stage name), phone number, visit date and time, and number of guests.<br>Purpose: confirming your visit and contacting you about it.<br>Retention: deleted within one month after the event.<br>You may decline, but then we can’t take your reply online.<br><u>Close</u>",
     e:["Please choose a date","Please choose a time","Please enter your name","Please check the phone number","Please agree to the privacy terms","Couldn’t send. Please try again in a moment."],
     save:"Save pass", cal:"Add to calendar", after:"Please show this pass at the door.<br>We’ll be in touch before your visit." },
-  zh:{ W:["日","一","二","三","四","五","六"], hint:"请解开丝带", bow:"解开丝带", map:"打开地图",
+  zh:{ W:["日","一","二","三","四","五","六"], hint:"请打开邀请函", bow:"打开邀请函", map:"打开地图",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日 周${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}点 – ${b}点` : `下午${a-12}点 – ${b-12}点`;},
     name:"姓名或艺名", phone:"联系电话（本人或经纪人）", plus1:"同行人数", agree:"同意收集及使用个人信息", more:"查看", go:"提交回复", sending:"发送中",
     pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、同行人数<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
     e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意收集及使用个人信息","发送失败，请稍后再试"],
     save:"保存入场券", cal:"添加到日历", after:"请在现场出示此入场券。<br>到访前我们会先与您联系。" },
-  tw:{ W:["日","一","二","三","四","五","六"], hint:"請解開緞帶", bow:"解開緞帶", map:"開啟地圖",
+  tw:{ W:["日","一","二","三","四","五","六"], hint:"請打開邀請函", bow:"打開邀請函", map:"開啟地圖",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日 週${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}點 – ${b}點` : `下午${a-12}點 – ${b-12}點`;},
     name:"姓名或藝名", phone:"聯絡電話（本人或經紀人）", plus1:"同行人數", agree:"同意蒐集及使用個人資料", more:"查看", go:"送出回覆", sending:"傳送中",
     pv:"蒐集項目：姓名（藝名）、聯絡電話、到訪日期與時間、同行人數<br>使用目的：確認到訪日程並與您聯繫<br>保存期限：活動結束後1個月內銷毀<br>您可以不同意，但將無法線上回覆。<br><u>關閉</u>",
     e:["請選擇日期","請選擇時間","請填寫姓名","請確認聯絡電話","請勾選同意蒐集及使用個人資料","傳送失敗，請稍後再試"],
     save:"儲存入場券", cal:"加入行事曆", after:"請於現場出示此入場券。<br>到訪前我們會先與您聯繫。" },
-  ja:{ W:["日","月","火","水","木","金","土"], hint:"リボンをほどいてください", bow:"リボンをほどく", map:"地図を開く",
+  ja:{ W:["日","月","火","水","木","金","土"], hint:"招待状を開いてください", bow:"招待状を開く", map:"地図を開く",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
     full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `午前${a}時 – ${b}時` : `午後${a-12}時 – ${b-12}時`;},
     name:"お名前または活動名", phone:"連絡先（ご本人またはマネージャー）", plus1:"同伴人数", agree:"個人情報の収集・利用に同意します", more:"詳細", go:"返信する", sending:"送信中",
@@ -374,24 +374,26 @@ function setLang(l){
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
   document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t[el.dataset.t]);
   document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t[el.dataset.tp]);
-  $("bow").alt = t.bow;
+  $("bow").setAttribute("aria-label",t.bow);
   $("c1date").textContent = t.range(V.from, V.to); $("c1ven").textContent = V.en;
   $("c2ym").textContent = t.ym(); $("c2d").textContent = t.days(V.from, V.to, w); $("c2name").textContent = V[l];
   $("c2ad").innerHTML = l === "ko" ? V.addr : `${V.addrEn}<span>${V.addr}</span>`;
   $("c2map").href = l === "ko" ? V.naver : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(V.addrEn);
-  $("pickd").textContent = pick.day ? t.full(pick.day, w) : t.e[0]; $("pickd").classList.toggle("ask", !pick.day);
+  if ($("pickd")) { $("pickd").textContent = pick.day ? t.full(pick.day, w) : t.e[0]; $("pickd").classList.toggle("ask", !pick.day);
   $("askt").textContent = pick.slot ? "" : t.e[1]; $("askt").hidden = !!pick.slot;
   document.querySelectorAll("#days button").forEach(b => b.setAttribute("aria-label", t.full(+b.textContent, w)));
   document.querySelectorAll("#slots button").forEach(b => b.textContent = t.slot(b.dataset.hm));
+  }
   if ($("msg")) $("msg").textContent = "";
   if (last) renderPass();
+  window.dispatchEvent(new Event("invitationlanguage"));
   const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
 }
 document.querySelectorAll("#lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
 
 // 회신 카드: 날짜 → 시간 → 이름 순서로 열림
 const one = (box, btn) => { box.querySelectorAll(".chip").forEach(x => x.classList.remove("sel")); btn.classList.add("sel"); $("msg").textContent = ""; };
-const open = id => { const st = $(id); if (st.classList.contains("on")) return; st.classList.add("on");
+const open = id => { const st = $(id); if (st.classList.contains("on")) return; st.classList.add("on"); st.inert=false;
   setTimeout(() => st.scrollIntoView({block:"nearest", behavior:"smooth"}), 450); };
 const daysEl = $("days");
 for (let d=V.from; d<=V.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.textContent = d;
@@ -415,8 +417,8 @@ form.onsubmit = async e => {
     phone:f.get("phone").trim(), guests:pick.guests, lang, serial:(Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2,5)).toUpperCase() };
   goBtn.disabled = true; goBtn.textContent = t.sending;
   try{
-    if (ENDPOINT) await fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:new URLSearchParams(data)}); // 응답은 못 읽음(Apps Script CORS)
-    else console.log("[미리보기] 전송 안 함", data);
+    if (ENDPOINT) await fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:new URLSearchParams(data)});
+    window.mockupState.submissionCount++;
     last = {...data, day:pick.day, hm:pick.slot};
     renderPass();
   }catch(_){ msg.textContent = t.e[5]; goBtn.disabled = false; goBtn.textContent = t.go; }
@@ -430,8 +432,8 @@ function renderPass(){
     <div class="a3">${t.full(last.day, w)} · ${t.slot(last.hm)}</div><div class="a4">${V[lang]}</div>
     <div class="rule"></div><div class="caps sv">${esc(last.name)}</div>
     <div class="act"><button type="button" id="savePass">${t.save}</button><button type="button" id="addCal">${t.cal}</button></div>
-    <p class="after">${t.after}</p>
-    ${ENDPOINT ? "" : `<div class="devnote">${NS}</div>`}</div>`;
+    <p class="after">${ENDPOINT ? t.after : ""}</p>
+    ${ENDPOINT ? "" : `<div class="devnote">${previewNotes[lang]}</div>`}</div>`;
   $("savePass").onclick = async () => saveFile(await passPNG(), `PYDERIN_BlueChristmas_${last.serial}.png`);
   $("addCal").onclick = addCal;
 }
@@ -447,7 +449,7 @@ async function passPNG(){
   x.strokeStyle = "rgba(200,210,235,.35)"; x.lineWidth = 2; x.strokeRect(36,36,W2-72,H2-72); x.strokeStyle = "rgba(200,210,235,.15)"; x.strokeRect(48,48,W2-96,H2-96);
   const FF = getComputedStyle(document.body).fontFamily;
   const t = (txt, y, font, ls=0, col="#e9edf6") => { x.font = font.replace("'Gowun Batang'", FF); x.textAlign = "center"; x.letterSpacing = ls+"px"; x.fillStyle = col; x.fillText(txt, W2/2, y); };
-  const logo = await loadImg("logo-white.png");
+  const logo = await loadImg("invitation-v21/assets/logo-white.png");
   if (logo){ const lw = 210, lh = lw*173/600, tc = document.createElement("canvas"); tc.width = lw; tc.height = lh; const tx = tc.getContext("2d");
     tx.drawImage(logo,0,0,lw,lh); tx.globalCompositeOperation = "source-in"; tx.fillStyle = "#dfe4ef"; tx.fillRect(0,0,lw,lh); x.drawImage(tc,(W2-lw)/2,150); }
   t("With pleasure", 330, "96px 'Pinyon Script'");
@@ -480,5 +482,8 @@ function addCal(){
 setLang(lang);
 if (ENDPOINT){ document.getElementById("dev").remove(); document.querySelectorAll("[data-dev]").forEach(e=>e.remove()); }
 </script>
+<script src="invitation-v21/postcard.js?v=21"></script>
+<script src="invitation-v21/invite.js?v=21"></script>
+<script src="invitation-v21/snow.js?v=21"></script>
 </body>
 </html>

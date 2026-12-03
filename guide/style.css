@@ -35,3 +35,13 @@ html:not([lang=ko]) .photo-caption{flex-wrap:wrap}
 h2,h3,h4,.hours,.note,.lip-intro p,.game p{overflow-wrap:break-word}
 @media(min-width:650px){.language-nav{max-width:520px;margin-left:auto}.game-list{column-gap:30px}.hero-copy{padding-top:20px}html:not([lang=ko]) .tier{grid-template-columns:145px minmax(0,1fr)}}
 @media(max-width:350px){html:not([lang=ko]) .tier{grid-template-columns:100px minmax(0,1fr);gap:12px}html:not([lang=ko]) .tier h3{font-size:16px}.venue-date{font-size:22px}}
+
+/* Original lip-balm cutouts in the approved blue/silver Christmas setting. */
+.lip-scene{gap:26px;padding:36px 26px 20px;background:#0b1e34 url('assets/mask-background.jpg') center/cover no-repeat;overflow:hidden;align-items:end}
+.lip-scene figure{max-width:210px}
+.lip-scene img{height:clamp(250px,75vw,360px);filter:drop-shadow(7px 12px 9px #0008)}
+.lip-scene figure:first-child img{transform:rotate(-8deg)}
+.lip-scene figure:last-child img{transform:rotate(8deg)}
+.lip-scene figcaption{position:relative;margin-top:22px;color:#fff;font-weight:500;line-height:1.5}
+@media(min-width:650px){.lip-scene{gap:90px;padding:48px 60px 26px}.lip-scene img{height:360px}.lip-scene figcaption{font-size:16px;margin-top:26px}}
+@media(max-width:350px){.lip-scene{gap:20px;padding:28px 18px 18px}.lip-scene img{height:250px}.lip-scene figcaption{font-size:13px}}

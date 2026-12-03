@@ -24,3 +24,14 @@ addEventListener('scroll', queueNavigation, {passive: true});
 addEventListener('resize', queueNavigation);
 addEventListener('load', queueNavigation);
 updateNavigation();
+
+// Keep the current section when switching languages, including back/forward navigation.
+function updateLanguageLinks() {
+  document.querySelectorAll('.language-nav a').forEach(link => {
+    const url = new URL(link.href);
+    url.hash = location.hash;
+    link.href = url.href;
+  });
+}
+addEventListener('hashchange', updateLanguageLinks);
+updateLanguageLinks();

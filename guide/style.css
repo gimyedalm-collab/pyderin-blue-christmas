@@ -24,3 +24,18 @@ footer{padding:26px var(--gutter) 30px;border-top:1px solid var(--line)}footer i
 .skincare-name{font-size:14px;line-height:1.6;margin-top:10px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 html:not([lang=ko]) .skincare-name{word-break:normal}
 @media(min-width:650px){#skincare .skincare-grid{gap:28px 20px}.skincare-photo{height:120px}.skincare-photo img{width:120px}.skincare-name{font-size:15px}}
+
+/* Small transparent lip-balm thumbnails, using the owner's three supplied products. */
+.lip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:20px 0 0}
+.lip-grid>li{min-width:0}
+.lip-photo{height:104px;display:flex;align-items:center;justify-content:center;padding:4px 0;overflow:hidden;background:transparent}
+.lip-photo img{width:104px;max-width:100%;height:100%;object-fit:contain}
+.lip-photo-pot img{transform:scale(1.4)}
+.lip-intro .lip-name{font-size:14px;line-height:1.6;margin-top:10px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+html:not([lang=ko]) .lip-name{word-break:normal}
+@media(min-width:650px){.lip-grid{gap:20px}.lip-photo{height:120px}.lip-photo img{width:120px}.lip-intro .lip-name{font-size:15px}}
+
+/* Existing approved portrait poster; preserve its complete composition and blue signs. */
+.guide-poster{position:relative;width:calc(100% - 40px);max-width:280px;margin:20px auto 0}
+.guide-poster>img{width:100%;height:auto;display:block}
+.guide-poster>.sign-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

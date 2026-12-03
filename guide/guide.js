@@ -41,10 +41,8 @@ updateLanguageLinks();
   const stage = document.querySelector('.guide-poster');
   const arrival = document.getElementById('guide-arrival');
   const idle = document.getElementById('guide-idle');
-  const control = document.querySelector('.film-toggle');
-  if (!stage || !arrival || !idle || !control) return;
+  if (!stage || !arrival || !idle) return;
   let active = arrival;
-  let wantsPlayback = true;
   let idleRequested = false;
   let failed = false;
   const rect = stage.getBoundingClientRect();
@@ -54,27 +52,20 @@ updateLanguageLinks();
     video.defaultMuted = true;
     video.playsInline = true;
   }
-  function labels() {
-    const playing = !active.paused && !active.ended;
-    control.classList.toggle('is-playing', playing);
-    control.setAttribute('aria-label', playing ? control.dataset.pause : control.dataset.play);
-  }
   function showFallback() {
     failed = true;
     arrival.pause();
     idle.pause();
     stage.classList.add('film-error');
-    control.hidden = true;
   }
   function syncPlayback() {
     if (failed) return;
     if (active.error || active.dataset.failed) { showFallback(); return; }
-    if (!wantsPlayback || !inView || document.hidden) {
+    if (!inView || document.hidden) {
       active.pause();
-      labels();
       return;
     }
-    if (active.paused) active.play().catch(labels);
+    if (active.paused) active.play().catch(() => { /* Browser autoplay restrictions leave the poster visible. */ });
   }
   function requestIdle() {
     if (idleRequested) return;
@@ -97,13 +88,7 @@ updateLanguageLinks();
     if (idle.requestVideoFrameCallback) idle.requestVideoFrameCallback(reveal);
     else reveal();
   });
-  control.addEventListener('click', () => {
-    wantsPlayback = active.paused;
-    syncPlayback();
-  });
   for (const video of [arrival, idle]) {
-    video.addEventListener('play', labels);
-    video.addEventListener('pause', labels);
     const onError = () => {
       video.dataset.failed = 'true';
       if (video === active) showFallback();
@@ -118,6 +103,5 @@ updateLanguageLinks();
     }, {threshold: 0.08}).observe(stage);
   }
   document.addEventListener('visibilitychange', syncPlayback);
-  labels();
   syncPlayback();
 })();

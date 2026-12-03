@@ -15,3 +15,12 @@ footer{padding:26px var(--gutter) 30px;border-top:1px solid var(--line)}footer i
 @media(min-width:650px){:root{--gutter:32px}.hero h1{font-size:30px}.section{padding-top:36px;padding-bottom:36px}.tier{grid-template-columns:110px minmax(0,1fr)}html:not([lang=ko]) .tier{grid-template-columns:130px minmax(0,1fr)}}
 @media(max-width:350px){:root{--gutter:18px}.hero h1{font-size:26px}.masthead span{font-size:12px}.masthead img{width:70px}.section-nav a{font-size:12px}.language-nav a{font-size:11px}.tier{grid-template-columns:72px minmax(0,1fr);gap:12px}html:not([lang=ko]) .tier{grid-template-columns:96px minmax(0,1fr);gap:12px}html:not([lang=ko]) .tier h3{font-size:16px}.venue-date{font-size:20px}}
 @media print{.section-nav,.skip,.language-nav{display:none}.section{break-inside:avoid}body{print-color-adjust:exact}}
+
+/* Product identification only: five thumbnails in a two/two/one mobile grid. */
+#skincare .skincare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:16px}
+#skincare .skincare-grid>li{padding:0;border:0;min-width:0;word-break:normal}
+.skincare-photo{aspect-ratio:1;background:#f3f5f7;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+.skincare-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.skincare-name{font-size:14px;line-height:1.6;margin-top:10px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+html:not([lang=ko]) .skincare-name{word-break:normal}
+@media(min-width:650px){#skincare .skincare-grid{gap:28px 20px}.skincare-photo{padding:28px}.skincare-name{font-size:15px}}

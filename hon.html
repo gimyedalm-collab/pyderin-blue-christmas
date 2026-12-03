@@ -186,7 +186,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .c2{justify-content:center}.c2 .v{margin:34px 0 0} /* 제목과 내용을 한 덩어리로 가운데(1번 카드처럼), 가운데 빈 공간 없앰 */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Owner confirmed: both popups open 10:00–23:00. RSVP slots are separate. */
+/* Owner confirmed: Doremi 10:00–22:00; Hone 10:00–23:00. RSVP slots are separate. */
 .c2 .v .opening-hours{margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:Pretendard,sans-serif;line-height:1.6}.opening-hours-label{font-size:11px;letter-spacing:.06em;color:var(--mute)}.opening-hours-value{font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="invitation-v21/invite.css?v=21">
@@ -381,7 +381,8 @@ function setLang(l){
   $("bow").setAttribute("aria-label",t.bow);
   $("c1date").textContent = t.range(V.from, V.to); $("c1ven").textContent = V.en;
   $("c2ym").textContent = t.ym(); $("c2d").textContent = t.days(V.from, V.to, w); $("c2name").textContent = V[l];
-  const hours = {ko:["운영시간","오전 10시 – 오후 11시"],en:["Opening hours","10 AM – 11 PM"],ja:["営業時間","10:00 – 23:00"],zh:["营业时间","10:00 – 23:00"],tw:["營業時間","10:00 – 23:00"]}[l];
+  const closeHour = AT === "doremi" ? 22 : 23;
+  const hours = {ko:["운영시간",`오전 10시 – 오후 ${closeHour-12}시`],en:["Opening hours",`10 AM – ${closeHour-12} PM`],ja:["営業時間",`10:00 – ${closeHour}:00`],zh:["营业时间",`10:00 – ${closeHour}:00`],tw:["營業時間",`10:00 – ${closeHour}:00`]}[l];
   $("hoursLabel").textContent = hours[0]; $("hoursValue").textContent = hours[1];
   $("c2ad").innerHTML = l === "ko" ? V.addr : `${V.addrEn}<span>${V.addr}</span>`;
   $("c2map").href = l === "ko" ? V.naver : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(V.addrEn);

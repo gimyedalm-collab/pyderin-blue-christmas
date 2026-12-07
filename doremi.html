@@ -110,6 +110,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;b
 .chip.day{width:37px;padding:5px 0 4px;font-size:15px}
 .chip.day small{display:block;font-family:"Gowun Batang",serif;font-size:10.5px;color:var(--mute);margin-top:2px}
 .chip.t{flex:1 1 0;padding:7px 0;font-family:"Gowun Batang",serif;font-size:13px;white-space:nowrap}
+#slots{display:grid;grid-template-columns:auto repeat(4,1fr);gap:5px;align-items:center;margin-top:8px}
+#slots .ap{font-size:12px;color:var(--mute);padding-right:4px;white-space:nowrap}
+#slots .chip.t{border:1px solid rgba(201,209,230,.38);border-radius:0;padding:7px 0;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:0}
+#slots .chip.t.sel{background:#e9edf6;border-color:#e9edf6;color:#0a1a4a}
 .chip.sel{border-color:#dfe5f3;background:rgba(233,237,246,.08);color:#fff}
 .chip.sel small{color:#c9d1e6}
 .chip.g{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;font-family:"Gowun Batang",serif;font-size:14px}
@@ -283,7 +287,10 @@ const VENUES = {
     naver:"https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2060"}
 };
 const AT = "doremi"; // build.py가 페이지별로 고정
-const SLOTS = ["10-12","16-18"]; // 시작-끝 시(24시간). 오전 10~12시, 오후 4~6시
+const SLOTS = ["10:00","10:30","11:00","11:30","16:00","16:30","17:00","17:30"]; // 30분 단위 방문 시작 시각(24시간). 확정 시간대 오전 10~12시·오후 4~6시 안에서
+const hm=r=>r.split(":").map(Number);
+const AMPM={ko:["오전","오후"],en:["AM","PM"],zh:["上午","下午"],tw:["上午","下午"],ja:["午前","午後"]};
+const short=r=>{const [a,m]=hm(r); return `${a>12?a-12:a}:${String(m).padStart(2,"0")}`;};
 const MAXG = 5; // 동반 최대 인원
 const YEAR = 2026, MONTH = 11; // 11 = 12월
 /* ─────────────────────────────────────────────── */
@@ -328,35 +335,35 @@ const previewNotes = {ko:"목업 · 실제 회신은 전송되지 않았습니�
 const L = {
   ko:{ W:["일","월","화","수","목","금","토"], hint:"초대장을 열어 주세요", bow:"초대장 열기", map:"지도 열기",
     range:(f,t)=>`${Y}년 12월 ${f}일 – ${t}일`, ym:()=>`${Y}년 12월`, days:(f,t,w)=>`${f}일 (${w(f)}) – ${t}일 (${w(t)})`,
-    full:(d,w)=>`12월 ${d}일 ${w(d)}요일`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `오전 ${a}시 – ${b}시` : `오후 ${a-12}시 – ${b-12}시`;},
+    full:(d,w)=>`12월 ${d}일 ${w(d)}요일`, slot:r=>{const [a,m]=hm(r); return `${a<12?"오전":"오후"} ${a>12?a-12:a}시${m?" 30분":""}`;},
     name:"이름 또는 활동명", phone:"연락처 (본인 또는 매니저)", plus1:"동반 인원", agree:"개인정보 수집 동의", more:"보기", go:"회신 보내기", sending:"보내는 중",
     pv:"수집 항목: 이름(활동명), 연락처, 방문 날짜·시간, 동반 인원<br>이용 목적: 방문 일정 확인과 안내 연락<br>보관 기간: 행사가 끝나고 1개월 안에 파기<br>동의하지 않으셔도 되지만, 이 경우 온라인 회신은 어려워요.<br><u>닫기</u>",
     e:["날짜를 골라 주세요","시간을 골라 주세요","이름을 적어 주세요","연락처를 다시 확인해 주세요","개인정보 동의에 체크해 주세요","보내지 못했어요. 잠시 뒤 다시 눌러 주세요"],
     save:"초대권 저장", cal:"캘린더에 추가", after:"현장에서 이 초대권을 보여 주세요.<br>방문 전, 저희가 먼저 연락드릴게요." },
   en:{ W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], hint:"Open your invitation", bow:"Open invitation", map:"Open map",
     range:(f,t)=>`${f} – ${t} December ${Y}`, ym:()=>`December ${Y}`, days:(f,t,w)=>`${w(f)} ${f} – ${w(t)} ${t}`,
-    full:(d,w)=>`${w(d)}, ${d} December`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `${a} AM – ${b} PM` : `${a-12} – ${b-12} PM`;},
+    full:(d,w)=>`${w(d)}, ${d} December`, slot:r=>{const [a,m]=hm(r); return `${a>12?a-12:a}:${String(m).padStart(2,"0")} ${a<12?"AM":"PM"}`;},
     name:"Name or stage name", phone:"Phone (yours or your manager’s)", plus1:"Guests", agree:"I agree to the privacy terms", more:"View", go:"Send reply", sending:"Sending",
     pv:"We collect: name (or stage name), phone number, visit date and time, and number of guests.<br>Purpose: confirming your visit and contacting you about it.<br>Retention: deleted within one month after the event.<br>You may decline, but then we can’t take your reply online.<br><u>Close</u>",
     e:["Please choose a date","Please choose a time","Please enter your name","Please check the phone number","Please agree to the privacy terms","Couldn’t send. Please try again in a moment."],
     save:"Save pass", cal:"Add to calendar", after:"Please show this pass at the door.<br>We’ll be in touch before your visit." },
   zh:{ W:["日","一","二","三","四","五","六"], hint:"请打开邀请函", bow:"打开邀请函", map:"打开地图",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
-    full:(d,w)=>`12月${d}日 周${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}点 – ${b}点` : `下午${a-12}点 – ${b-12}点`;},
+    full:(d,w)=>`12月${d}日 周${w(d)}`, slot:r=>{const [a,m]=hm(r); return `${a<12?"上午":"下午"}${a>12?a-12:a}:${String(m).padStart(2,"0")}`;},
     name:"姓名或艺名", phone:"联系电话（本人或经纪人）", plus1:"同行人数", agree:"同意收集及使用个人信息", more:"查看", go:"提交回复", sending:"发送中",
     pv:"收集项目：姓名（艺名）、联系电话、到访日期与时间、同行人数<br>使用目的：确认到访日程并与您联系<br>保存期限：活动结束后1个月内销毁<br>您可以不同意，但将无法在线回复。<br><u>关闭</u>",
     e:["请选择日期","请选择时间","请填写姓名","请确认联系电话","请勾选同意收集及使用个人信息","发送失败，请稍后再试"],
     save:"保存入场券", cal:"添加到日历", after:"请在现场出示此入场券。<br>到访前我们会先与您联系。" },
   tw:{ W:["日","一","二","三","四","五","六"], hint:"請打開邀請函", bow:"打開邀請函", map:"開啟地圖",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
-    full:(d,w)=>`12月${d}日 週${w(d)}`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `上午${a}點 – ${b}點` : `下午${a-12}點 – ${b-12}點`;},
+    full:(d,w)=>`12月${d}日 週${w(d)}`, slot:r=>{const [a,m]=hm(r); return `${a<12?"上午":"下午"}${a>12?a-12:a}:${String(m).padStart(2,"0")}`;},
     name:"姓名或藝名", phone:"聯絡電話（本人或經紀人）", plus1:"同行人數", agree:"同意蒐集及使用個人資料", more:"查看", go:"送出回覆", sending:"傳送中",
     pv:"蒐集項目：姓名（藝名）、聯絡電話、到訪日期與時間、同行人數<br>使用目的：確認到訪日程並與您聯繫<br>保存期限：活動結束後1個月內銷毀<br>您可以不同意，但將無法線上回覆。<br><u>關閉</u>",
     e:["請選擇日期","請選擇時間","請填寫姓名","請確認聯絡電話","請勾選同意蒐集及使用個人資料","傳送失敗，請稍後再試"],
     save:"儲存入場券", cal:"加入行事曆", after:"請於現場出示此入場券。<br>到訪前我們會先與您聯繫。" },
   ja:{ W:["日","月","火","水","木","金","土"], hint:"招待状を開いてください", bow:"招待状を開く", map:"地図を開く",
     range:(f,t)=>`${Y}年12月${f}日 – ${t}日`, ym:()=>`${Y}年12月`, days:(f,t,w)=>`${f}日（${w(f)}）– ${t}日（${w(t)}）`,
-    full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,b]=r.split("-").map(Number); return a<12 ? `午前${a}時 – ${b}時` : `午後${a-12}時 – ${b-12}時`;},
+    full:(d,w)=>`12月${d}日（${w(d)}）`, slot:r=>{const [a,m]=hm(r); return `${a<12?"午前":"午後"}${a>12?a-12:a}:${String(m).padStart(2,"0")}`;},
     name:"お名前または活動名", phone:"連絡先（ご本人またはマネージャー）", plus1:"同伴人数", agree:"個人情報の収集・利用に同意します", more:"詳細", go:"返信する", sending:"送信中",
     pv:"収集項目：お名前（活動名）、連絡先、ご来場日時、同伴人数<br>利用目的：ご来場日程の確認とご案内<br>保管期間：イベント終了後1か月以内に破棄<br>同意いただけない場合、オンラインでのご返信は承れません。<br><u>閉じる</u>",
     e:["日付をお選びください","時間をお選びください","お名前をご入力ください","連絡先をご確認ください","個人情報の同意にチェックしてください","送信できませんでした。しばらくしてからもう一度お試しください"],
@@ -389,7 +396,8 @@ function setLang(l){
   if ($("pickd")) { $("pickd").textContent = pick.day ? t.full(pick.day, w) : t.e[0]; $("pickd").classList.toggle("ask", !pick.day);
   $("askt").textContent = pick.slot ? "" : t.e[1]; $("askt").hidden = !!pick.slot;
   document.querySelectorAll("#days button").forEach(b => b.setAttribute("aria-label", t.full(+b.textContent, w)));
-  document.querySelectorAll("#slots button").forEach(b => b.textContent = t.slot(b.dataset.hm));
+  document.querySelectorAll("#slots button").forEach(b => { b.textContent = short(b.dataset.hm); b.setAttribute("aria-label", t.slot(b.dataset.hm)); });
+  document.querySelectorAll("#slots .ap").forEach(s => s.textContent = AMPM[l][+s.dataset.pm]);
   }
   if ($("msg")) $("msg").textContent = "";
   if (last) renderPass();
@@ -406,7 +414,7 @@ const daysEl = $("days");
 for (let d=V.from; d<=V.to; d++){ const b = document.createElement("button"); b.type = "button"; b.className = "chip day num"; b.textContent = d;
   b.onclick = () => { one(daysEl,b); pick.day = d; $("pickd").textContent = T().full(d, w); $("pickd").classList.remove("ask"); open("s2"); }; daysEl.appendChild(b); }
 const slotsEl = $("slots");
-SLOTS.forEach(hm => { const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.dataset.hm = hm; b.onclick = () => { one(slotsEl,b); pick.slot = hm; $("askt").hidden = true; open("s3"); }; slotsEl.appendChild(b); });
+SLOTS.forEach((hm,i) => { if (i===0 || (hm >= "12" && SLOTS[i-1] < "12")) { const s = document.createElement("span"); s.className = "ap"; s.dataset.pm = hm >= "12" ? 1 : 0; slotsEl.appendChild(s); } const b = document.createElement("button"); b.type = "button"; b.className = "chip t"; b.dataset.hm = hm; b.onclick = () => { one(slotsEl,b); pick.slot = hm; $("askt").hidden = true; open("s3"); }; slotsEl.appendChild(b); });
 const setG = n => { n = Math.max(0, Math.min(MAXG, n)); pick.guests = String(n); $("gn").textContent = n; $("gm").disabled = n === 0; $("gp").disabled = n === MAXG; };
 $("gm").onclick = () => setG(+pick.guests - 1); $("gp").onclick = () => setG(+pick.guests + 1); setG(0);
 $("more").onclick = () => $("pv").classList.toggle("on");
@@ -478,9 +486,9 @@ function saveFile(blob, name){
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function addCal(){
-  const [h, h2] = last.hm.split("-").map(Number);
+  const [h, m] = hm(last.hm);
   const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
-  const start = new Date(Date.UTC(YEAR, MONTH, last.day, h-9)), end = new Date(Date.UTC(YEAR, MONTH, last.day, h2-9));
+  const start = new Date(Date.UTC(YEAR, MONTH, last.day, h-9, m)), end = new Date(Date.UTC(YEAR, MONTH, last.day, h-8, m)); // 방문 1시간
   const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PYDERIN//Blue Christmas//KO","BEGIN:VEVENT",`UID:${last.serial}@pyderin-blue-christmas`,`DTSTAMP:${z(new Date())}`,
     `DTSTART:${z(start)}`,`DTEND:${z(end)}`,"SUMMARY:PYDERIN The Blue Christmas",`LOCATION:${lang==="ko" ? V.ko+" "+V.addr : V.en+", "+V.addrEn}`,`DESCRIPTION:PASS NO. ${last.serial}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   saveFile(new Blob([ics], {type:"text/calendar"}), "PYDERIN_BlueChristmas.ics");

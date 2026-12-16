@@ -1,79 +1,411 @@
-<!DOCTYPE html>
-
-<html lang="ko">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#030f23" name="theme-color"/>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>블루 크리스마스 성수 팝업 가이드 · PYDERIN</title>
-<meta content="2026년 12월 18–24일 도레미약국, 25–29일 혼약국. 운영시간, 현장 이벤트, 구매 혜택과 판매 제품 안내." name="description"/>
-<link href="https://invite.pyderin.com/guide/" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="블루 크리스마스 성수 팝업 가이드 · PYDERIN" property="og:title"/>
-<meta content="2026년 12월 18–24일 도레미약국, 25–29일 혼약국. 운영시간, 현장 이벤트, 구매 혜택과 판매 제품 안내." property="og:description"/>
-<meta content="https://invite.pyderin.com/guide/" property="og:url"/>
-<meta content="https://invite.pyderin.com/guide/assets/keyring.jpg" property="og:image"/>
-<meta content="1400" property="og:image:width"/>
-<meta content="935" property="og:image:height"/>
-<meta content="피더린 립밤 키링" property="og:image:alt"/>
-<link as="font" crossorigin="" href="assets/pretendard.woff2" rel="preload" type="font/woff2"/>
-<link href="style.css?v=20261204-3" rel="stylesheet"/>
-<script defer="" src="guide.js?v=20261204-3"></script>
-<link href="https://invite.pyderin.com/guide/" hreflang="ko" rel="alternate"/><link href="https://invite.pyderin.com/guide/en.html" hreflang="en" rel="alternate"/><link href="https://invite.pyderin.com/guide/ja.html" hreflang="ja" rel="alternate"/><link href="https://invite.pyderin.com/guide/zh-CN.html" hreflang="zh-CN" rel="alternate"/><link href="https://invite.pyderin.com/guide/zh-TW.html" hreflang="zh-TW" rel="alternate"/></head>
+<meta name="description" content="2026년 12월 18–24일 도레미약국, 25–29일 혼약국. 운영시간, 현장 이벤트, 구매 혜택과 판매 제품 안내.">
+<link rel="canonical" href="https://invite.pyderin.com/guide/">
+<meta property="og:type" content="website"><meta property="og:title" content="블루 크리스마스 성수 팝업 가이드 · PYDERIN"><meta property="og:description" content="2026년 12월 18–24일 도레미약국, 25–29일 혼약국. 운영시간, 현장 이벤트, 구매 혜택과 판매 제품 안내.">
+<meta property="og:url" content="https://invite.pyderin.com/guide/"><meta property="og:image" content="https://invite.pyderin.com/guide/hero-poster.jpg"><meta property="og:image:width" content="720"><meta property="og:image:height" content="1280">
+<link rel="alternate" hreflang="ko" href="https://invite.pyderin.com/guide/?lang=ko"><link rel="alternate" hreflang="en" href="https://invite.pyderin.com/guide/?lang=en"><link rel="alternate" hreflang="ja" href="https://invite.pyderin.com/guide/?lang=ja"><link rel="alternate" hreflang="zh-Hans" href="https://invite.pyderin.com/guide/?lang=zh-CN"><link rel="alternate" hreflang="zh-Hant" href="https://invite.pyderin.com/guide/?lang=zh-TW"><link rel="alternate" hreflang="x-default" href="https://invite.pyderin.com/guide/">
+<style>
+@font-face{font-family:Pretendard;src:url('assets/pretendard.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:GuideJA;src:url('assets/guide-ja.woff2') format('woff2');font-display:swap}
+@font-face{font-family:GuideSC;src:url('assets/guide-zh-CN.woff2') format('woff2');font-display:swap}
+@font-face{font-family:GuideTC;src:url('assets/guide-zh-TW.woff2') format('woff2');font-display:swap}
+:root{--navy:#002480;--ink:#0D1A33;--muted:#5B6578;--line:#E3E8F0;--soft:#F4F6FA;--tint:#EEF2FB;--chip:#E3E9F8;--r:18px;--g:20px}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,sans-serif;font-size:15px;line-height:1.6;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+html[lang=ja] body{font-family:Pretendard,GuideJA,sans-serif;letter-spacing:0}
+html[lang=zh-CN] body{font-family:Pretendard,GuideSC,sans-serif;letter-spacing:0}
+html[lang=zh-TW] body{font-family:Pretendard,GuideTC,sans-serif;letter-spacing:0}
+html[lang=en] body{word-break:normal;letter-spacing:-.01em}
+html[lang=ja] body,html[lang=zh-CN] body,html[lang=zh-TW] body{word-break:normal;line-break:strict}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}button{font:inherit}
+main{max-width:520px;margin:0 auto;background:#fff}
+.lang{position:absolute;top:0;right:0;z-index:5;display:flex;gap:2px;height:60px;align-items:center;padding:0 12px;font-size:13px}
+.lang a{color:rgba(255,255,255,.72);padding:10px 6px}.lang a[aria-current]{color:#fff;font-weight:700}
+/* 영상: 폰이 아주 길어도 제목이 잘리지 않게 높이를 너비의 2.1배까지로 제한 */
+.film{position:relative;height:100vh;height:min(100svh,210vw);min-height:520px;overflow:hidden;background:#06143a}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film:before{content:"";position:absolute;inset:0 0 auto;height:90px;background:linear-gradient(rgba(0,10,40,.4),transparent);z-index:1}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px var(--g);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;height:36px;padding:0 15px;border-radius:99px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--muted);background:var(--soft);white-space:nowrap}
+.chips a.on{background:var(--navy);color:#fff}
+.label{font-size:12.5px;font-weight:600;color:var(--navy)}
+.intro{padding:30px var(--g) 0}
+.intro h1{font-size:28px;line-height:1.33;font-weight:400;letter-spacing:-.035em;margin-top:8px}.intro h1 b{font-weight:700;color:var(--navy);display:block}
+.intro .lead{margin-top:10px;color:#3a4560;font-size:15px}
+.dates{margin-top:18px;display:grid;gap:10px}
+.date{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px 16px 16px 18px;border-radius:var(--r);background:var(--soft);border:2px solid transparent}
+.date.now{background:#fff;border-color:var(--navy)}
+.date .d{font-size:13.5px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.st{height:22px;padding:0 8px;border-radius:99px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;display:none;align-items:center}
+.date.now .st{display:inline-flex}
+.date h3{font-size:18px;font-weight:700;margin-top:2px;line-height:1.35}
+.date p.m{font-size:13px;color:var(--muted)}
+.go{height:44px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.date:not(.now) .go{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--chip)}
+.sec{padding:60px var(--g) 0}
+.sec h2{font-size:24px;line-height:1.38;font-weight:700;letter-spacing:-.035em;margin-top:8px}
+.sec .desc{color:var(--muted);margin-top:8px;font-size:14.5px}
+.space{margin-top:20px;border-radius:var(--r);overflow:hidden}.space img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+.pre{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;color:#3a4560}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:99px;background:var(--chip);color:var(--navy);font-size:12.5px;font-weight:700;white-space:nowrap}
+/* 제품 가로 넘김: 손가락 스와이프 + 마우스 끌기 + 화살표 */
+.railwrap{position:relative}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px calc(var(--g)*-1) 0;padding:0 var(--g) 6px;scroll-padding:0 var(--g);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing;scroll-snap-type:none}.rail.drag *{pointer-events:none}
+.prod{flex:0 0 44%;scroll-snap-align:start;user-select:none}
+.prod .ph{position:relative;aspect-ratio:1/1.12;border-radius:var(--r);background:linear-gradient(180deg,#F5F7FB,#E7ECF7);display:flex;align-items:flex-end;justify-content:center;padding:0 14px 16%}
+.prod .ph img{height:66%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,30,90,.16));-webkit-user-drag:none}
+.prod .ph img.sq{position:absolute;left:0;top:4%;width:100%;height:96%;max-width:none}
+.g2c.lips{grid-template-columns:repeat(3,1fr);gap:16px 8px}.lips .pc h3{font-size:13px}
+.prod .ph img.wide{height:auto;width:100%;max-height:60%;margin-bottom:6%}
+.badge{position:absolute;left:10px;top:10px;height:24px;padding:0 9px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center}
+.prod .kind{font-size:12px;font-weight:600;color:var(--navy);margin-top:12px}
+.prod h3{font-size:15px;font-weight:700;line-height:1.38;margin-top:2px}.prod p{font-size:13px;color:var(--muted);margin-top:2px}
+.arrow{position:absolute;top:calc(20px + 22%);width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(0,30,90,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.arrow.prev{left:-8px}.arrow.next{right:-8px}.arrow[disabled]{opacity:0;pointer-events:none}
+.arrow svg{width:18px;height:18px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--chip);transition:width .2s}.dots i.on{width:18px;background:var(--navy)}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:5px}
+.santa{margin-top:20px;border-radius:var(--r);background:var(--navy);color:#fff;padding:22px 18px}
+.santa .k{font-size:13px;opacity:.8}.santa .t{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.santa .w{font-size:13.5px;opacity:.85;margin-top:6px}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:18px}
+.game{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 2px;text-align:center;font-size:12px;font-weight:600;line-height:1.3}
+.games.many{grid-template-columns:repeat(6,1fr)}.games.many .game{grid-column:span 2}.games.many .game:nth-child(n+4){grid-column:span 3}
+.game svg{width:26px;height:26px;margin:0 auto 6px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini{background:var(--soft);border-radius:var(--r);padding:16px}
+.mini svg{width:30px;height:30px;color:var(--navy)}
+.mini h3{font-size:15.5px;font-weight:700;margin-top:10px;line-height:1.35}.mini p{font-size:13px;color:var(--muted);margin-top:4px}
+.bens{background:var(--tint);margin-top:60px;padding-bottom:40px}
+.all{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:20px;background:#fff;border-radius:var(--r);padding:14px 16px}
+.all .chip{background:var(--navy);color:#fff}.all p{font-size:14.5px;font-weight:600}
+.ladder{position:relative;margin-top:16px;padding-left:26px}
+.ladder:before{content:"";position:absolute;left:7px;top:18px;bottom:30px;width:2px;background:linear-gradient(var(--chip),var(--navy))}
+.step{position:relative;display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:#fff;border-radius:var(--r);padding:10px;margin-bottom:10px}
+.step:before{content:"";position:absolute;left:-24px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
+.step .ph{width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:3px}
+.step .ph img{width:100%;height:100%;object-fit:cover}.step .ph img.cut{width:auto;height:84%;object-fit:contain}
+.step .ph.masks{background:#0b1e44 url(assets/mask-background.jpg) center/cover;padding:0 6px}.step .ph.masks img.cut{height:70%;max-width:46%}
+.step .amt{font-size:13px;font-weight:700;color:var(--navy)}
+.step h3{font-size:15.5px;font-weight:700;line-height:1.35}
+.step .inc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.step.top{display:block;padding:0;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 14px 34px rgba(0,36,128,.25)}
+.step.top:before{background:var(--navy);border-color:var(--navy);width:16px;height:16px;left:-26px;margin-top:-8px;top:40px}
+.step.top .hero{position:relative;aspect-ratio:16/9}.step.top .hero img{width:100%;height:100%;object-fit:cover}
+.b30{position:absolute;left:14px;top:14px;height:30px;padding:0 13px;border-radius:99px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;display:flex;align-items:center}
+.step.top .body{padding:18px 18px 14px}.step.top h3{font-size:20px}
+.step.top .sub{font-size:13.5px;opacity:.85;margin-top:6px}
+.step.top ol{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}.step.top li{display:flex;gap:12px;padding:9px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.12)}.step.top li:last-child{border-bottom:0}.step.top li i{font-style:normal;font-weight:700;min-width:30px;color:#AFC4FF}
+details{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+details[open]{border:2px solid var(--navy)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;cursor:pointer}summary::-webkit-details-marker{display:none}
+summary .d{font-size:13px;font-weight:700;color:var(--navy)}summary h3{font-size:18px;font-weight:700}
+summary:after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg)}
+.vb{padding:0 18px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px;border-top:1px solid var(--line)}
+.row span{color:var(--muted);white-space:nowrap}.row strong{font-weight:600;text-align:right}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-size:15px;font-weight:600;background:var(--soft);text-align:center}
+.btn.pri{background:var(--navy);color:#fff}
+.foot{max-width:520px;margin:64px auto 0;background:var(--soft);padding:32px var(--g) 110px}
+.foot img{width:90px}.foot p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px var(--g) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .txt{flex:1;min-width:0;line-height:1.3}.bar .txt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .txt span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .g2{font-size:13px;font-weight:600;color:var(--navy);padding:0 4px;height:44px;display:flex;align-items:center;white-space:nowrap}
+.bar .go{height:46px;padding:0 18px}
+@media (min-width:600px){.film{max-width:520px;margin:0 auto;height:min(100svh,924px)}body{background:#f4f6fa}}
+.ig{padding:44px var(--g) 0}
+.ig .prof{display:flex;align-items:center;gap:12px}
+.ig .prof img{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+.ig .prof b{display:block;font-size:15.5px}.ig .prof span{font-size:12.5px;color:var(--muted)}
+.ig .follow{margin-left:auto;white-space:nowrap;flex:0 0 auto;height:36px;padding:0 14px;border-radius:10px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;display:flex;align-items:center}
+.grid3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:16px calc(var(--g)*-1) 0;max-height:calc((100vw)/3*4/3*1.45);overflow:hidden}
+@media (min-width:520px){.grid3{max-height:calc(520px/3*4/3*1.45)}}
+.grid3 a{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.grid3 img{width:100%;height:100%;object-fit:cover}
+.grid3 .more3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:600}
+.grid3:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(rgba(255,255,255,0),#fff 92%);pointer-events:none}
+.quote{position:relative;margin-top:-10px;z-index:1;padding:0 4px}
+.quote p{font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+.quote p em{font-style:normal;color:var(--navy)}
+.press{position:relative;display:block;margin-top:10px;padding:12px 34px 12px 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--chip)}
+.press span{display:block;font-size:12px;font-weight:600;color:var(--navy)}.press b{display:block;margin-top:3px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.press i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--navy);font-size:15px}
+.igcta{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin-top:16px;border-radius:14px;background:var(--soft);color:var(--navy);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px var(--chip)}
+.quote small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.more{border:0;background:none;padding:0;cursor:pointer;gap:6px;font:inherit}.more svg{transition:transform .2s}.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.all13{margin-top:8px}.all13 .grp{font-size:13px;font-weight:700;color:var(--navy);margin:20px 0 10px}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.pc .ph{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(180deg,#F5F7FB,#E7ECF7);overflow:hidden}
+.pc .ph img{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(0,30,90,.14))}
+.g2c.sets{grid-template-columns:1fr;gap:12px}.sets .pc{display:grid;grid-template-columns:128px 1fr;gap:4px 14px;align-items:center}.sets .pc h3{margin-top:0;grid-column:2;grid-row:1;align-self:end}.sets .pc p{grid-column:2;grid-row:2;align-self:start;line-height:1.55}.sets .pc .ph{grid-row:1/3}
+.pc h3{font-size:14px;font-weight:600;line-height:1.4;margin-top:8px}.pc p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+@media (hover:none){.arrow{display:none}}
+@media (max-width:379px){html:not([lang=ko]) .bar .g2{display:none}}
+</style></head>
 <body>
-<a class="skip" href="#visit">방문 정보로 건너뛰기</a>
+
+<nav class="lang" aria-label="Language"><a data-l="ko">KO</a><a data-l="en">EN</a><a data-l="ja">日本語</a><a data-l="zh-CN">简体</a><a data-l="zh-TW">繁體</a></nav>
+<section class="film"><video src="hero-loop.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" data-i18n-aria="videoAlt"></video></section>
 <main>
-<header class="masthead" id="top"><img alt="PYDERIN" height="30" src="assets/logo.png" width="88"/><span>성수 팝업 가이드</span></header><nav aria-label="언어 선택" class="language-nav"><a aria-current="page" href="./" hreflang="ko" lang="ko">한국어</a><a href="en.html" hreflang="en" lang="en">English</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="zh-CN.html" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="zh-TW.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a></nav>
-<section aria-labelledby="hero-title" class="hero"><figure class="guide-poster"><img alt="블루 크리스마스 성수 팝업 포스터" decoding="async" fetchpriority="high" height="1920" src="assets/guide-poster.jpg" width="1080"/><video aria-label="블루 크리스마스 약국 영상" autoplay="" class="guide-film is-active" id="guide-arrival" muted="" playsinline="" poster="assets/guide-poster.jpg" preload="metadata"><source src="https://invite.pyderin.com/invitation-v21/assets/approved-T.mp4" type="video/mp4"/></video><video aria-label="블루 크리스마스 약국 영상" class="guide-film" id="guide-idle" loop="" muted="" playsinline="" poster="assets/guide-poster.jpg" preload="none"><source src="https://invite.pyderin.com/invitation-v21/assets/idle-loop.mp4" type="video/mp4"/></video><svg aria-hidden="true" class="sign-overlay" focusable="false" viewbox="0 0 1080 1920"><svg height="57" preserveaspectratio="none" viewbox="134 773 281 53" width="321" x="154" y="891"><image height="1672" href="assets/guide-poster-sign.webp" width="941"/></svg><svg height="57" preserveaspectratio="none" viewbox="524 773 283 53" width="322" x="604" y="891"><image height="1672" href="assets/guide-poster-sign.webp" width="941"/></svg></svg></figure>
-<div class="hero-copy"><h1 id="hero-title">The Blue Christmas</h1><p class="hero-date">2026. 12. 18 — 12. 29</p></div>
+<nav class="chips"><a href="#info" data-i18n="navInfo"></a><a href="#space" data-i18n="navSpace"></a><a href="#prod" data-i18n="navProd"></a><a href="#event" data-i18n="navEvent"></a><a href="#ben" data-i18n="navGift"></a><a href="#venue" data-i18n="navVenue"></a></nav>
+
+<section class="intro" id="info">
+  <p class="label" data-i18n="introLabel"></p>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="dates">
+    <div class="date" data-v="doremi"><div><p class="d"><span data-i18n="dDate"></span><span class="st"></span></p><h3 data-i18n="dName"></h3><p class="m" data-i18n="dMeta"></p></div><a class="go" data-go="doremi" data-i18n="go"></a></div>
+    <div class="date" data-v="hon"><div><p class="d"><span data-i18n="hDate"></span><span class="st"></span></p><h3 data-i18n="hName"></h3><p class="m" data-i18n="hMeta"></p></div><a class="go" data-go="hon" data-i18n="go"></a></div>
+  </div>
+</section>
+
+<section class="ig" id="insta">
+  <div class="prof"><img src="ig/avatar.jpg" alt=""><div><b>@pyderin</b><span data-i18n="igSub"></span></div><a class="follow" href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener" data-i18n="igFollow"></a></div>
+  <div class="grid3">
+    <a href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><img src="ig/t1.jpg" alt=""></a>
+    <a href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><img src="ig/t2.jpg" alt=""></a>
+    <a href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><img src="ig/t3.jpg" alt=""></a>
+    <a href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><img src="ig/t4.jpg" alt=""></a>
+    <a href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><img src="ig/t5.jpg" alt=""></a>
+    <a class="more3" href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i18n="igMore"></span></a>
+  </div>
+  <div class="quote"><p data-i18n="igQuote"></p><a class="press" href="https://www.marieclaire.com.au/beauty/skincare/investigation-hailey-bieber-face-mask-collection/" target="_blank" rel="noopener"><span>Marie Claire AU · 2026.11.17</span><b>“An Investigation Into Hailey Bieber’s Extensive Face Mask Collection”</b><i>↗</i></a>
+    <a class="press" href="https://www.russh.com/best-korean-sheet-masks/" target="_blank" rel="noopener"><span>RUSSH · 2026.11.02</span><b>“The best Korean sheet masks for dewy, photogenic skin in minutes”</b><i>↗</i></a>
+    <small data-i18n="igNote"></small></div>
+  <a class="igcta" href="https://www.instagram.com/pyderin/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i18n="igCta"></span></a>
+</section>
+
+<section class="sec" id="space">
+  <p class="label" data-i18n="navSpace"></p>
+  <h2 data-i18n="spaceH"></h2>
+  <p class="desc" data-i18n="spaceD"></p>
+  <div class="space"><img src="assets/space-entrance.jpg" data-i18n-alt="spaceAlt"></div>
+  <p class="pre"><span class="chip" data-i18n="preChip"></span><span data-i18n="preText"></span></p>
+</section>
+
+<section class="sec" id="prod">
+  <p class="label" data-i18n="navProd"></p>
+  <h2 data-i18n="prodH"></h2>
+  <p class="desc" data-i18n="prodD"></p>
+  <div class="railwrap">
+  <button class="arrow prev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="rail">
+    <div class="prod"><div class="ph"><span class="badge" data-i18n="bPre"></span><img class="sq" src="p/lip-trio.webp" alt=""></div><p class="kind" data-i18n="k1"></p><h3 data-i18n="p1"></h3><p data-i18n="p1s"></p></div>
+    <div class="prod"><div class="ph"><span class="badge" data-i18n="bLtd"></span><img class="wide" src="assets/set-hydro-open.webp" alt=""></div><p class="kind" data-i18n="k2"></p><h3 data-i18n="p2"></h3><p data-i18n="p2s"></p></div>
+    <div class="prod"><div class="ph"><img src="assets/skincare-hydro-mask.png" alt=""></div><p class="kind" data-i18n="k3"></p><h3 data-i18n="p3"></h3></div>
+    <div class="prod"><div class="ph"><img src="assets/skincare-hydro-serum.png" alt=""></div><p class="kind" data-i18n="k4"></p><h3 data-i18n="p4"></h3></div>
+    <div class="prod"><div class="ph"><img src="assets/skincare-hydro-cream.png" alt=""></div><p class="kind" data-i18n="k5"></p><h3 data-i18n="p5"></h3></div>
+    <div class="prod"><div class="ph"><img src="assets/skincare-lift-cream.png" alt=""></div><p class="kind" data-i18n="k5"></p><h3 data-i18n="p6"></h3></div>
+  </div>
+  <button class="arrow next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="dots" aria-hidden="true"></div>
+  <button class="more" id="moreBtn" aria-expanded="false" aria-controls="all13"><span data-i18n="more"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="all13" id="all13" hidden>
+  <p class="grp" data-i18n="grpLip"></p><div class="g2c lips">
+    <div class="pc"><div class="ph"><img src="p/lip-00-notice.webp" alt="" loading="lazy"></div><h3 data-i18n="pn1"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/lip-01-notice.webp" alt="" loading="lazy"></div><h3 data-i18n="pn2"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/lip-intensive-notice.webp" alt="" loading="lazy"></div><h3 data-i18n="pn3"></h3></div>
+  </div>
+  <p class="grp" data-i18n="grpSet"></p><div class="g2c sets">
+    <div class="pc"><div class="ph"><img src="p/set-xmas-front.webp" alt="" loading="lazy"></div><h3 data-i18n="pn4"></h3><p data-i18n="pn4s"></p></div>
+    <div class="pc"><div class="ph"><img src="p/set-hydro-open.webp" alt="" loading="lazy"></div><h3 data-i18n="pn5"></h3><p data-i18n="pn5s"></p></div>
+    <div class="pc"><div class="ph"><img src="p/set-signature.webp" alt="" loading="lazy"></div><h3 data-i18n="pn6"></h3><p data-i18n="pn6s"></p></div>
+  </div>
+  <p class="grp" data-i18n="grpOne"></p><div class="g2c">
+    <div class="pc"><div class="ph"><img src="p/skincare-hydro-mask.webp" alt="" loading="lazy"></div><h3 data-i18n="pn7"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/skincare-hydro-serum.webp" alt="" loading="lazy"></div><h3 data-i18n="pn8"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/skincare-hydro-cream.webp" alt="" loading="lazy"></div><h3 data-i18n="pn9"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/skincare-lift-cream.webp" alt="" loading="lazy"></div><h3 data-i18n="pn10"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/clay-mask.webp" alt="" loading="lazy"></div><h3 data-i18n="pn11"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/cream-mask.webp" alt="" loading="lazy"></div><h3 data-i18n="pn12"></h3></div>
+    <div class="pc"><div class="ph"><img src="p/eyelash-cutout.webp" alt="" loading="lazy"></div><h3 data-i18n="pn13"></h3></div>
+  </div>
+</div>
 
 </section>
-<nav aria-label="팝업 가이드 목차" class="section-nav"><a href="#visit">방문 정보</a><a href="#events">현장 이벤트</a><a href="#gifts">구매 혜택</a><a href="#products">판매 제품</a></nav>
-<section aria-labelledby="visit-title" class="section" id="visit">
-<div class="section-heading"><h2 id="visit-title">일정과 장소</h2><p>방문 날짜에 맞는 장소를 확인해 주세요.</p></div>
-<div class="venues">
-<article class="venue"><div class="venue-date">12.18 <span>금</span> — 12.24 <span>목</span></div><h3>성수 도레미약국</h3><p class="hours">오전 10시 – 오후 10시</p><address>서울 성동구 성수이로 75<br/>도레미약국 성수점 1층</address><a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C%2075" rel="noopener" target="_blank"><span class="map-label">도레미약국 지도 열기</span><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></article>
-<article class="venue"><div class="venue-date">12.25 <span>금</span> — 12.29 <span>화</span></div><h3>성수 혼약국</h3><p class="hours">오전 10시 – 오후 11시</p><address>서울 성동구 연무장길 60<br/>제5동 1층</address><a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2060" rel="noopener" target="_blank"><span class="map-label">혼약국 지도 열기</span><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></article>
-</div>
-</section>
-<section aria-labelledby="events-title" class="section" id="events">
-<div class="section-heading"><h2 id="events-title">블루 산타 미니게임</h2><p>장소 · 성수 팝업 인근 거리</p></div>
-<div class="santa-time"><h3>산타 출몰 시간</h3><div><span>14:00–16:00</span><span>18:00–20:00</span></div></div>
-<div class="game-list">
-<article class="game"><span aria-hidden="true" class="game-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48"><circle cx="24" cy="27" r="15"></circle><path d="M20 6h8M24 6v6M36 14l3-3"></path><text fill="currentColor" font-family="Pretendard,sans-serif" font-size="10" font-weight="600" stroke="none" text-anchor="middle" x="24" y="31">3.00</text></svg></span><div class="game-body"><h3>3초 타이머</h3><p>정확히 3.00초에 타이머 멈추기</p></div></article>
-<article class="game"><span aria-hidden="true" class="game-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48"><rect height="24" rx="3" width="6" x="13" y="16"></rect><rect height="24" rx="3" width="6" x="29" y="10"></rect><path d="M16 5v6M32 2v3M8 22v8M40 18v8" stroke-dasharray="2 3"></path></svg></span><div class="game-body"><h3>드랍 스틱</h3><p>떨어지는 막대 2개 이상 잡기</p></div></article>
-<article class="game"><span aria-hidden="true" class="game-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48"><path d="M8 18 24 10l16 8v18l-16 8-16-8z"></path><path d="M8 18l16 8 16-8M24 26v18"></path><path d="M29.2 28.6a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.1v.9"></path><circle cx="32" cy="37.6" fill="currentColor" r="1" stroke="none"></circle></svg></span><div class="game-body"><h3>미스터리 박스</h3><p>손끝으로 상자 속 제품 맞히기</p></div></article>
-<article class="game"><span aria-hidden="true" class="game-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48"><rect height="16" rx="1.5" width="12" x="3" y="12"></rect><rect height="16" rx="1.5" width="12" x="18" y="12"></rect><rect height="16" rx="1.5" width="12" x="33" y="12"></rect><circle cx="9" cy="18" r="2.5"></circle><path d="M5.5 26a3.5 3.5 0 0 1 7 0"></path><circle cx="24" cy="18" r="2.5"></circle><path d="M20.5 26a3.5 3.5 0 0 1 7 0"></path><path d="M37 17a2.5 2.5 0 1 1 2.5 2.5v1.5"></path><circle cx="39.5" cy="24.5" fill="currentColor" r=".6"></circle><path d="M8 36h32"></path></svg></span><div class="game-body"><h3>인물 맞히기</h3><p>사진 속 인물 3명 이상 맞히기</p></div></article>
-<article class="game"><span aria-hidden="true" class="game-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48"><circle cx="13" cy="10" r="3.5"></circle><path d="M13 14v14M13 28l-5 12M13 28l5 12M13 18l-8-6M13 18l8-6"></path><circle cx="35" cy="10" r="3.5"></circle><path d="M35 14v14M35 28l-5 12M35 28l5 12M35 18l-8-6M35 18l8-6"></path><path d="M22 24h4" stroke-dasharray="1 3"></path></svg></span><div class="game-body"><h3>텔레파시 포즈</h3><p>산타와 동시에 같은 포즈 취하기</p></div></article>
-</div>
-<div class="rewards"><h3>게임 성공 경품</h3><ul><li>피더린 피디알엔 탄력 크림 샤쉐</li><li>붕어빵 &amp; 폴라로이드 촬영 교환권</li></ul><p class="note">미스터리 박스는 정답과 관계없이 참여자 전원에게 경품을 증정합니다.</p></div>
-<div class="experience"><h3>붕어빵과 폴라로이드</h3><p>팝업 구매 영수증 또는 산타 게임 교환권을 제시해 주세요.</p><div class="experience-items"><article><h4>블루 미니 붕어빵</h4><p>영수증 또는 교환권 1장당 미니 붕어빵 2개</p></article><article><h4>폴라로이드 포토존</h4><p>블루 트리 앞에서 촬영 후 현장에서 사진 수령</p></article></div></div>
-</section>
-<section aria-labelledby="gifts-title" class="section" id="gifts">
-<div class="section-heading"><h2 id="gifts-title">구매 금액별 선물</h2><p>구매 금액에 따른 증정품 안내</p></div>
-<div class="all-gifts"><strong>구매 고객 전원</strong><span>피더린 타포린백 · 미니 붕어빵</span></div>
-<div aria-label="구매 금액별 선물" class="tier-list">
-<article class="tier"><h3>5만 원 <span>이상</span></h3><p>립밤 키링</p></article>
-<article class="tier"><h3>10만 원 <span>이상</span></h3><p>립밤 키링<br/>마스크팩 2종 각 1장</p></article>
-<article class="tier"><h3>15만 원 <span>이상</span></h3><p>립밤 키링<br/>마스크팩 2종 각 1장<br/>피더린 리쥬부스터 피디알엔 아이래쉬 그로스 부스터</p></article>
-<article class="tier"><h3>30만 원 <span>이상</span></h3><p>립밤 키링<br/>마스크팩 2종 각 1장<br/>하이드로부스터 마스크팩 담요<br/>럭키드로우 참여 (4종 중 1개 당첨)</p></article>
-</div>
-<div class="gift-showcase">
-<article class="gift-editorial"><div class="gift-heading"><h3>립밤 키링</h3><p>5만 원 이상 구매 시 증정</p></div><img alt="피더린 립밤 키링" class="editorial-photo" height="935" loading="lazy" src="assets/keyring.jpg" width="1400"/></article>
-<article class="gift-editorial"><div class="gift-heading"><h3>증정 마스크팩 2종</h3><p><span class="gift-amount">10만 원 이상 구매 시 증정품 전체</span><span class="gift-all">립밤 키링<br/>마스크팩 2종 각 1장</span></p></div><div aria-label="증정 마스크팩 2종" class="mask-scene" role="group"><img alt="클리어부스터 미네랄 마스크" class="clay" height="743" loading="lazy" src="assets/clay-mask.webp" width="518"/><img alt="리쥬부스터 마스크" class="cream" height="690" loading="lazy" src="assets/cream-mask.webp" width="484"/></div><div class="mask-captions"><span>클리어부스터<br/>미네랄 마스크</span><span>리쥬부스터<br/>마스크</span></div></article>
-<article class="gift-editorial"><div class="gift-heading"><h3>하이드로부스터 마스크팩 담요</h3><p><span class="gift-amount">30만 원 이상 구매 시 증정품 전체</span><span class="gift-all">립밤 키링<br/>마스크팩 2종 각 1장<br/>하이드로부스터 마스크팩 담요 (100 × 100cm)<br/>럭키드로우 참여 (4종 중 1개 당첨)</span></p></div><img alt="하이드로부스터 마스크팩 담요" class="editorial-photo" height="1024" loading="lazy" src="assets/blanket.jpg" width="1536"/></article>
-</div>
-<div class="lucky"><h3>럭키드로우</h3><p>30만 원 이상 구매 시 참여<br/><strong>아래 경품 4종 중 1개가 당첨됩니다.</strong></p><ul aria-label="럭키드로우 경품"><li><span class="rank">1등</span>하이드로부스터 세트</li><li><span class="rank">2등</span>피더린 피디알엔 탄력 크림</li><li><span class="rank">3등</span>리쥬부스터 피디알엔 리쥬비네이팅 크림</li><li><span class="rank">4등</span>리쥬부스터 피디알엔 안티옥스 유스 부스팅 세럼</li></ul></div>
-</section>
-<section aria-labelledby="products-title" class="section" id="products">
-<div class="section-heading"><h2 id="products-title">팝업 판매 제품</h2><p>총 13종</p></div>
-<div class="lip-intro" id="lipbalms"><h3>피더린 피디알엔 립밤 3종</h3><p>순수(SOONSOO) 최수경 대표원장 공동 개발. 공식 출시 전 팝업에서 선공개합니다.</p><ul class="lip-grid"><li><div class="lip-photo"><img alt="피더린 피디알엔 립밤 00" decoding="async" height="480" loading="lazy" src="assets/lip-00-notice.webp" width="214"/></div><p class="lip-name"><span class="lip-name-line">피더린</span><span class="lip-name-line">피디알엔</span><span class="lip-variant">립밤 00</span></p></li><li><div class="lip-photo"><img alt="피더린 피디알엔 립밤 01" decoding="async" height="480" loading="lazy" src="assets/lip-01-notice.webp" width="207"/></div><p class="lip-name"><span class="lip-name-line">피더린</span><span class="lip-name-line">피디알엔</span><span class="lip-variant">립밤 01</span></p></li><li><div class="lip-photo lip-photo-pot"><img alt="피더린 피디알엔 인텐시브 립밤" decoding="async" height="480" loading="lazy" src="assets/lip-intensive-notice.webp" width="360"/></div><p class="lip-name"><span class="lip-name-line">피더린</span><span class="lip-name-line">피디알엔</span>인텐시브 립밤</p></li></ul></div>
 
-
-<div class="product-group" id="editions"><h3>에디션 · 세트</h3><ul class="set-list"><li class="set-card"><div class="set-photo pair"><img alt="크리스마스 에디션 박스 앞면" decoding="async" height="700" loading="lazy" src="assets/set-xmas-front.webp" width="391"/><img alt="크리스마스 에디션 박스 안쪽 구성품" decoding="async" height="700" loading="lazy" src="assets/set-xmas-inside.webp" width="397"/></div><p class="set-name">크리스마스 에디션</p><ul class="set-items"><li>리쥬부스터 피디알엔 리쥬비네이팅 크림 <span>25ml</span></li><li>리쥬부스터 피디알엔 아이래쉬 그로스 부스터 <span>8ml</span></li></ul></li><li class="set-card"><div class="set-photo single"><img alt="하이드로부스터 세트" decoding="async" height="845" loading="lazy" src="assets/set-hydro-open.webp" width="1600"/></div><p class="set-name">하이드로부스터 세트<em>한정 판매</em></p><ul class="set-items"><li>하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크 <span>7매</span></li><li>하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼 <span>40ml</span></li><li>하이드로부스터 피디알엔 리베리어 수딩 크림 <span>60ml</span></li></ul></li><li class="set-card"><div class="set-photo single"><img alt="시그니처 세트" decoding="async" height="863" loading="lazy" src="assets/set-signature.webp" width="1000"/></div><p class="set-name">시그니처 세트<em>한정 판매</em></p><ul class="set-items"><li>피디알엔 거품 클렌저 <span>150g</span></li><li>피디알엔 탄력 토너 <span>100ml</span></li><li>피디알엔 탄력 핏 앰플 <span>30ml</span></li><li>피디알엔 탄력 크림 <span>30ml</span></li><li>피디알엔 탄력 마스크팩 <span>2매</span></li><li>피디알엔 탄력 손 마스크팩 <span>2매</span></li><li>피디알엔 탄력 발 마스크팩 <span>2매</span></li></ul></li></ul></div>
-<div class="product-group" id="skincare"><h3>단품</h3><ul class="product-list skincare-grid"><li><a aria-label="피더린 하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크 홈페이지에서 보기" class="product-link" href="https://pyderin.com/products/pyderin-hydrovuster-pdrn-sos-hyal-soothing-mask" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크" decoding="async" height="761" loading="lazy" src="assets/skincare-hydro-mask.png" width="506"/></div><p class="skincare-name">피더린 하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크</p></a></li><li><a aria-label="피더린 하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼 홈페이지에서 보기" class="product-link" href="https://pyderin.com/clinic/pyderin-pdrn-hydro-booster-sos-derma-soothing-serum" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼" decoding="async" height="1587" loading="lazy" src="assets/skincare-hydro-serum.png" width="751"/></div><p class="skincare-name">피더린 하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼</p></a></li><li><a aria-label="피더린 하이드로부스터 피디알엔 리베리어 수딩 크림 홈페이지에서 보기" class="product-link" href="https://pyderin.com/products/pyderin-hydrovuster-pdrn-re-barrier-soothing-cream" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 하이드로부스터 피디알엔 리베리어 수딩 크림" decoding="async" height="650" loading="lazy" src="assets/skincare-hydro-cream.png" width="189"/></div><p class="skincare-name">피더린 하이드로부스터 피디알엔 리베리어 수딩 크림</p></a></li><li><a aria-label="피더린 피디알엔 탄력 크림 홈페이지에서 보기" class="product-link" href="https://pyderin.com/clinic/pdrn-lift-cream" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 피디알엔 탄력 크림" decoding="async" height="1898" loading="lazy" src="assets/skincare-lift-cream.png" width="647"/></div><p class="skincare-name">피더린 피디알엔 탄력 크림</p></a></li><li><a aria-label="피더린 클리어부스터 피디알엔 스킨 리셋 미네랄 마스크 홈페이지에서 보기" class="product-link" href="https://pyderin.com/products/pyderin-clearvuster-pdrn-skin-reset-mineral-mask" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 클리어부스터 피디알엔 스킨 리셋 미네랄 마스크" decoding="async" height="743" loading="lazy" src="assets/clay-mask.webp" width="518"/></div><p class="skincare-name">피더린 클리어부스터 피디알엔 스킨 리셋 미네랄 마스크</p></a></li><li><a aria-label="피더린 리쥬부스터 피디알엔 리쥬비네이팅 크림 마스크 홈페이지에서 보기" class="product-link" href="https://pyderin.com/products/pyderin-rejuvuster-pdrn-rejuvenating-cream-mask" rel="noopener" target="_blank"><div class="skincare-photo"><img alt="피더린 리쥬부스터 피디알엔 리쥬비네이팅 크림 마스크" decoding="async" height="690" loading="lazy" src="assets/cream-mask.webp" width="484"/></div><p class="skincare-name">피더린 리쥬부스터 피디알엔 리쥬비네이팅 크림 마스크</p></a></li><li><div class="skincare-photo"><img alt="피더린 리쥬부스터 피디알엔 아이래쉬 그로스 부스터" decoding="async" height="729" loading="lazy" src="assets/eyelash-cutout.png" width="288"/></div><p class="skincare-name">피더린 리쥬부스터 피디알엔 아이래쉬 그로스 부스터</p></li></ul></div>
+<section class="sec" id="event">
+  <p class="label" data-i18n="navEvent"></p>
+  <h2 data-i18n="evH"></h2>
+  <p class="desc" data-i18n="evD"></p>
+  <div class="santa">
+    <p class="k" data-i18n="evK"></p>
+    <p class="t"><span>14:00–16:00</span><span>18:00–20:00</span></p>
+    <p class="w" data-i18n="evW"></p>
+    <div class="games">
+      <div class="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><span data-i18n="g1"></span></div>
+      <div class="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="3" width="3" height="14" rx="1.5"/><rect x="14" y="7" width="3" height="14" rx="1.5"/></svg><span data-i18n="g2"></span></div>
+      <div class="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg><span data-i18n="g3"></span></div>
+      <div class="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect x="16" y="6" width="6" height="12" rx="1"/></svg><span data-i18n="g4"></span></div>
+      <div class="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 8v7l-2 6M7 15l2 6M4 10l3-1 3 1M17 8v7l-2 6M17 15l2 6M14 10l3-1 3 1"/></svg><span data-i18n="g5"></span></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="mini"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c4-7 14-8 20-4l6-4v16l-6-4c-6 4-16 3-20-4z"/><path d="M10 9l3 3-3 3M15 9l3 3-3 3"/><circle cx="7" cy="11" r=".8" fill="currentColor"/></svg><h3 data-i18n="m1"></h3><p data-i18n="m1d"></p></div>
+    <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12" r="3.6"/><path d="M7 5l1.5-2h7L17 5"/></svg><h3 data-i18n="m2"></h3><p data-i18n="m2d"></p></div>
+  </div>
 </section>
-<footer><img alt="PYDERIN" height="30" src="assets/logo.png" width="88"/><p>The Blue Christmas<br/>2026. 12. 18 — 12. 29 · 성수</p><a href="#visit">일정과 장소 다시 보기 ↑</a></footer>
+
+<section class="sec bens" id="ben">
+  <p class="label" data-i18n="navGift"></p>
+  <h2 data-i18n="gH"></h2>
+  <p class="desc" data-i18n="gD"></p>
+  <div class="all"><span class="chip" data-i18n="gAll"></span><p data-i18n="gAllT"></p></div>
+  <div class="ladder">
+    <div class="step"><div class="ph"><img src="assets/keyring.jpg" alt=""></div><div><p class="amt" data-i18n="a5"></p><h3 data-i18n="gKey"></h3></div></div>
+    <div class="step"><div class="ph masks"><img class="cut" src="assets/clay-mask.webp" alt=""><img class="cut" src="assets/cream-mask.webp" alt=""></div><div><p class="amt" data-i18n="a10"></p><h3 data-i18n="gMask"></h3><p class="inc" data-i18n="inc10"></p></div></div>
+    <div class="step"><div class="ph"><img class="cut" src="assets/eyelash-cutout.png" alt=""></div><div><p class="amt" data-i18n="a15"></p><h3 data-i18n="gLash"></h3><p class="inc" data-i18n="inc15"></p></div></div>
+    <div class="step top">
+      <div class="hero"><img src="blanket-hood.jpg" alt="" style="object-position:50% 40%"><span class="b30" data-i18n="a30"></span></div>
+      <div class="body"><h3 data-i18n="t30"></h3><p class="sub" data-i18n="s30"></p>
+        <ol><li><i data-i18n="r1"></i><span data-i18n="w1"></span></li><li><i data-i18n="r2"></i><span data-i18n="w2"></span></li><li><i data-i18n="r3"></i><span data-i18n="w3"></span></li><li><i data-i18n="r4"></i><span data-i18n="w4"></span></li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="venue">
+  <p class="label" data-i18n="navVenue"></p>
+  <h2 data-i18n="vH"></h2>
+  <details data-v="doremi"><summary><div><p class="d" data-i18n="dDate"></p><h3 data-i18n="dName"></h3></div></summary>
+    <div class="vb"><div class="row"><span data-i18n="rAddr"></span><strong data-i18n="dAddr"></strong></div><div class="row"><span data-i18n="rWay"></span><strong data-i18n="dWay"></strong></div><div class="row"><span data-i18n="rHours"></span><strong data-i18n="dHours"></strong></div>
+    <div class="btns"><a class="btn pri" data-m1="doremi"></a><a class="btn" data-m2="doremi"></a></div></div></details>
+  <details data-v="hon"><summary><div><p class="d" data-i18n="hDate"></p><h3 data-i18n="hName"></h3></div></summary>
+    <div class="vb"><div class="row"><span data-i18n="rAddr"></span><strong data-i18n="hAddr"></strong></div><div class="row"><span data-i18n="rWay"></span><strong data-i18n="hWay"></strong></div><div class="row"><span data-i18n="rHours"></span><strong data-i18n="hHours"></strong></div>
+    <div class="btns"><a class="btn pri" data-m1="hon"></a><a class="btn" data-m2="hon"></a></div></div></details>
+</section>
 </main>
-</body>
-</html>
+<footer class="foot"><img src="assets/logo-navy-noR.png" alt="PYDERIN"><p>The Blue Christmas · 2026. 12. 18 – 12. 29 · Seongsu</p></footer>
+<div class="bar"><div class="in"><div class="txt"><b id="barName"></b><span id="barSub"></span></div><a class="g2" id="bar2"></a><a class="go" id="bar1"></a></div></div>
+<script>
+const MAP={doremi:{naver:'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C%2075',google:'https://maps.app.goo.gl/JruYbmrYQjt1mWiR8',start:'2026-12-18',end:'2026-12-24'},
+ hon:{naver:'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2060',google:'https://www.google.com/maps/search/?api=1&query=60+Yeonmujang-gil+Seongdong-gu+Seoul',start:'2026-12-25',end:'2026-12-29'}};
+const GUIDE={ko:'https://invite.pyderin.com/guide/#products',en:'https://invite.pyderin.com/guide/en.html#products',ja:'https://invite.pyderin.com/guide/ja.html#products','zh-CN':'https://invite.pyderin.com/guide/zh-CN.html#products','zh-TW':'https://invite.pyderin.com/guide/zh-TW.html#products'};
+const T={
+ko:{pn1:"피디알엔 립밤 00",pn2:"피디알엔 립밤 01",pn3:"피디알엔 인텐시브 립밤",pn4:"크리스마스 에디션",pn5:"하이드로부스터 세트",pn6:"시그니처 세트",pn7:"하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크",pn8:"하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼",pn9:"하이드로부스터 피디알엔 리베리어 수딩 크림",pn10:"피디알엔 탄력 크림",pn11:"클리어부스터 피디알엔 스킨 리셋 미네랄 마스크",pn12:"리쥬부스터 피디알엔 리쥬비네이팅 크림 마스크",pn13:"리쥬부스터 피디알엔 아이래쉬 그로스 부스터",pn4s:"리쥬비네이팅 크림 25ml<br>아이래쉬 그로스 부스터 8ml",pn5s:"마스크 7매<br>세럼 40ml<br>크림 60ml",pn6s:"거품 클렌저 150g<br>탄력 토너 100ml<br>탄력 핏 앰플 30ml<br>탄력 크림 30ml<br>얼굴·손·발 마스크팩 각 2매<br>한정 판매",grpLip:"립밤",grpSet:"에디션 · 세트",grpOne:"단품",less:"접기",igSub:'피더린 공식 인스타그램',igCta:'인스타그램에서 더 보기',igFollow:'팔로우',igMore:'더 보기',igQuote:'해외 매체가 소개한 하이드로부스터 블루 마스크',igNote:'해외 매체 기사를 옮긴 것으로, 브랜드 협찬·보증이 아닙니다.',videoAlt:'눈 내리는 블루 크리스마스 약국',navInfo:'일정',navSpace:'공간',navProd:'제품',navEvent:'이벤트',navGift:'선물',navVenue:'오시는 길',
+ introLabel:'성수 약국 팝업 · 12.18 – 12.29',h1:'성수 약국 팝업<b>피더린 블루 크리스마스</b>',lead:'날짜에 따라 약국이 달라요. 방문할 날을 확인해 주세요.',
+ dDate:'12.18(금) – 12.24(목)',hDate:'12.25(금) – 12.29(화)',dName:'성수 도레미약국',hName:'성수 혼약국',dMeta:'매일 10:00 – 22:00 · 성수이로 75',hMeta:'매일 10:00 – 23:00 · 연무장길 60',go:'길찾기',live:'운영 중',open:'오픈',ended:'종료',
+ spaceH:'도레미약국 팝업 공간',spaceD:'입구를 지나면 블루 트리 포토존, 셀카존, 립밤존이 있고 출구 앞에 붕어빵 마차가 있어요.',spaceAlt:'도레미약국 팝업 입구',preChip:'출시 전 공개',preText:'순수(SOONSOO)와 함께 만든 립밤 3종',
+ prodH:'판매 제품 13종',prodD:'옆으로 넘겨 보세요.',bPre:'출시 전',bLtd:'한정',k1:'립밤 · 3종',k2:'세트',k3:'마스크',k4:'세럼',k5:'크림',
+ p1:'피디알엔 립밤',p1s:'00 · 01 · 인텐시브',p2:'하이드로부스터 세트',p2s:'마스크 · 세럼 · 크림',p3:'하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크',p4:'하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼',p5:'하이드로부스터 피디알엔 리베리어 수딩 크림',p6:'피디알엔 탄력 크림',more:'13종 전체 보기',
+ evH:'블루 산타 미니게임',evD:'산타가 나오는 시간에 팝업 근처 거리에서 참여할 수 있어요.',evK:'산타 나오는 시간',evW:'성공하면 탄력 크림 샤쉐 또는 붕어빵·폴라로이드 교환권',
+ g1:'3초<br>타이머',g2:'드랍<br>스틱',g3:'미스터리<br>박스',g4:'인물<br>맞히기',g5:'텔레파시<br>포즈',
+ m1:'블루 미니 붕어빵',m1d:'영수증·교환권 1장당 2개<br>출구 앞 붕어빵 마차',m2:'폴라로이드 포토존',m2d:'블루 트리 앞에서 찍고<br>그 자리에서 사진 받기',
+ gH:'구매 금액별 선물',gD:'금액 구간마다 받는 선물이에요.',gAll:'구매 고객 전원',gAllT:'타포린백 · 미니 붕어빵',
+ a5:'5만 원 이상',a10:'10만 원 이상',a15:'15만 원 이상',a30:'30만 원 이상',gKey:'립밤 키링',gMask:'마스크팩 2종 각 1장',inc10:'+ 립밤 키링',gLash:'리쥬부스터 피디알엔 아이래쉬 그로스 부스터',inc15:'+ 립밤 키링 · 마스크팩 2종',
+ t30:'하이드로부스터 담요 · 럭키드로우',s30:'립밤 키링, 마스크팩 2종과 함께 하이드로부스터 담요(100×100cm)를 드려요. 럭키드로우는 아래 4종 중 1개가 당첨돼요.',
+ r1:'1등',r2:'2등',r3:'3등',r4:'4등',w1:'하이드로부스터 세트',w2:'피더린 피디알엔 탄력 크림',w3:'리쥬부스터 피디알엔 리쥬비네이팅 크림',w4:'리쥬부스터 피디알엔 안티옥스 유스 부스팅 세럼',
+ vH:'날짜별 장소',rAddr:'주소',rWay:'교통',rHours:'운영',dAddr:'서울 성동구 성수이로 75, 1층',hAddr:'서울 성동구 연무장길 60, 제5동 1층',dWay:'성수역 3번 출구 도보 약 5분',hWay:'성수역 3번 출구 도보 약 4분',dHours:'매일 10:00 – 22:00',hHours:'매일 10:00 – 23:00',
+ naver:'네이버지도',google:'구글맵',barSubD:'12.18 – 12.24 · 10:00 – 22:00',barSubH:'12.25 – 12.29 · 10:00 – 23:00'},
+en:{pn1:"PDRN Lip Balm 00",pn2:"PDRN Lip Balm 01",pn3:"PDRN Intensive Lip Balm",pn4:"Christmas Edition",pn5:"HYDROVUSTER Set",pn6:"Signature Set",pn7:"HYDROVUSTER PDRN SOS Hyal Soothing Mask",pn8:"HYDROVUSTER PDRN SOS Derma Soothing Serum",pn9:"HYDROVUSTER PDRN Rebarrier Soothing Cream",pn10:"PDRN Lift Cream",pn11:"CLEARVUSTER PDRN Skin Reset Mineral Mask",pn12:"REJUVUSTER PDRN Rejuvenating Cream Mask",pn13:"REJUVUSTER PDRN Eyelash Growth Booster",pn4s:"Rejuvenating Cream 25ml<br>Eyelash Growth Booster 8ml",pn5s:"Mask 7 sheets<br>Serum 40ml<br>Cream 60ml",pn6s:"Bubble Cleanser 150g<br>Lift Toner 100ml<br>Lift Fit Ampoule 30ml<br>Lift Cream 30ml<br>Facial, Hand & Foot Masks (2 each)<br>Limited availability",grpLip:"Lip balms",grpSet:"Editions & sets",grpOne:"Single products",less:"Show less",igSub:'PYDERIN official Instagram',igCta:'See more on Instagram',igFollow:'Follow',igMore:'More',igQuote:'The HYDROVUSTER blue mask, as featured in international media',igNote:'Independent media coverage, not a paid partnership or endorsement.',videoAlt:'A blue Christmas pharmacy in falling snow',navInfo:'Dates',navSpace:'Space',navProd:'Products',navEvent:'Events',navGift:'Gifts',navVenue:'Directions',
+ introLabel:'Seongsu pharmacy pop-up · Dec 18–29',h1:'Seongsu Pharmacy Pop-up<b>PYDERIN Blue Christmas</b>',lead:'The pharmacy changes by date. Check where to go on the day you visit.',
+ dDate:'Fri, Dec 18 – Thu, Dec 24',hDate:'Fri, Dec 25 – Tue, Dec 29',dName:'Doremi Pharmacy, Seongsu',hName:'Hone Pharmacy, Seongsu',dMeta:'Daily 10:00–22:00 · 75 Seongsui-ro',hMeta:'Daily 10:00–23:00 · 60 Yeonmujang-gil',go:'Directions',live:'Open now',open:'Opens',ended:'Ended',
+ spaceH:'Inside the Doremi Pharmacy pop-up',spaceD:'Past the entrance you’ll find the blue tree photo zone, a selfie zone and a lip balm zone. The bungeoppang (fish-shaped pastry) cart is by the exit.',spaceAlt:'Doremi Pharmacy pop-up entrance',preChip:'Pre-launch',preText:'3 lip balms co-developed with SOONSOO',
+ prodH:'13 products on sale',prodD:'Swipe to see more.',bPre:'Pre-launch',bLtd:'Limited',k1:'Lip balm · 3 types',k2:'Set',k3:'Mask',k4:'Serum',k5:'Cream',
+ p1:'PDRN Lip Balm',p1s:'00 · 01 · Intensive',p2:'HYDROVUSTER Set',p2s:'Mask · Serum · Cream',p3:'HYDROVUSTER PDRN SOS Hyal Soothing Mask',p4:'HYDROVUSTER PDRN SOS Derma Soothing Serum',p5:'HYDROVUSTER PDRN Rebarrier Soothing Cream',p6:'PDRN Lift Cream',more:'See all 13 products',
+ evH:'Blue Santa mini-games',evD:'Join in on the streets near the pop-up while Santa is out.',evK:'Santa appearance times (KST)',evW:'Win a PDRN Lift Cream sachet or a bungeoppang & Polaroid voucher',
+ g1:'3-second<br>timer',g2:'Drop<br>sticks',g3:'Mystery<br>box',g4:'Guess the<br>person',g5:'Matching<br>poses',
+ m1:'Blue mini bungeoppang',m1d:'2 per receipt or voucher<br>Cart by the exit',m2:'Polaroid photo zone',m2d:'Take a photo by the blue tree<br>and get it on the spot',
+ gH:'Gifts with purchase',gD:'What you receive at each spending level (KRW).',gAll:'With every purchase',gAllT:'Tarpaulin bag · Mini bungeoppang',
+ a5:'₩50,000 or more',a10:'₩100,000 or more',a15:'₩150,000 or more',a30:'₩300,000 or more',gKey:'Lip balm keyring',gMask:'Two mask types, 1 sheet each',inc10:'+ Lip balm keyring',gLash:'REJUVUSTER PDRN Eyelash Growth Booster',inc15:'+ Lip balm keyring · Two masks',
+ t30:'HYDROVUSTER blanket · Lucky draw',s30:'You get the lip balm keyring, two masks and a HYDROVUSTER blanket (100 × 100 cm). Each lucky draw entry wins 1 of the 4 prizes below.',
+ r1:'1st',r2:'2nd',r3:'3rd',r4:'4th',w1:'HYDROVUSTER Set',w2:'PYDERIN PDRN Lift Cream',w3:'REJUVUSTER PDRN Rejuvenating Cream',w4:'REJUVUSTER PDRN Anti-Ox Youth Boosting Serum',
+ vH:'Location by date',rAddr:'Address',rWay:'Subway',rHours:'Hours',dAddr:'1F, 75 Seongsui-ro, Seongdong-gu, Seoul',hAddr:'Building 5, 1F, 60 Yeonmujang-gil, Seongdong-gu, Seoul',dWay:'About 5 min walk from Seongsu Stn. Exit 3',hWay:'About 4 min walk from Seongsu Stn. Exit 3',dHours:'Daily 10:00–22:00',hHours:'Daily 10:00–23:00',
+ naver:'Naver Map',google:'Google Maps',barD:'Doremi Pharmacy',barH:'Hone Pharmacy',barSubD:'Dec 18–24 · 10:00–22:00',barSubH:'Dec 25–29 · 10:00–23:00'},
+ja:{pn1:"PDRN リップバーム 00",pn2:"PDRN リップバーム 01",pn3:"PDRN インテンシブ リップバーム",pn4:"クリスマスエディション",pn5:"HYDROVUSTER セット",pn6:"シグネチャーセット",pn7:"HYDROVUSTER PDRN SOS ヒアル スージングマスク",pn8:"HYDROVUSTER PDRN SOS ダーマ スージングセラム",pn9:"HYDROVUSTER PDRN リバリア スージングクリーム",pn10:"PDRN リフトクリーム",pn11:"CLEARVUSTER PDRN スキンリセット ミネラルマスク",pn12:"REJUVUSTER PDRN リジュビネイティング クリームマスク",pn13:"REJUVUSTER PDRN アイラッシュ グロース ブースター",pn4s:"リジュビネイティング クリーム 25ml+アイラッシュ グロース ブースター 8ml",pn5s:"マスク7枚<br>セラム40ml<br>クリーム60ml",pn6s:"バブルクレンザー150g<br>リフトトナー100ml<br>リフトフィット アンプル30ml<br>リフトクリーム30ml<br>フェイシャル／ハンド／フットマスク各2枚<br>限定販売",grpLip:"リップバーム",grpSet:"エディション・セット",grpOne:"単品",less:"閉じる",igSub:'PYDERIN 公式Instagram',igCta:'Instagramでもっと見る',igFollow:'フォロー',igMore:'もっと見る',igQuote:'海外メディアで紹介された HYDROVUSTER ブルーマスク',igNote:'海外メディアの記事を紹介したもので、ブランドによる協賛・推奨ではありません。',videoAlt:'雪が降るブルークリスマスの薬局',navInfo:'日程',navSpace:'スペース',navProd:'商品',navEvent:'イベント',navGift:'特典',navVenue:'アクセス',
+ introLabel:'聖水 薬局ポップアップ・12.18 – 12.29',h1:'聖水 薬局ポップアップ<b>PYDERIN ブルークリスマス</b>',lead:'日程によって会場の薬局が変わります。ご来場日の会場をご確認ください。',
+ dDate:'12.18（金）– 12.24（木）',hDate:'12.25（金）– 12.29（火）',dName:'聖水 ドレミ薬局',hName:'聖水 ホン薬局',dMeta:'毎日 10:00–22:00・聖水二路75',hMeta:'毎日 10:00–23:00・演武場キル60',go:'ルート',live:'営業中',open:'オープン',ended:'終了',
+ spaceH:'ドレミ薬局ポップアップの会場',spaceD:'入口を抜けるとブルーツリーのフォトゾーン、セルフィーゾーン、リップバームゾーンがあり、出口前にプンオパンの屋台があります。',spaceAlt:'ドレミ薬局ポップアップの入口',preChip:'先行公開',preText:'SOONSOOと共同開発したリップバーム3種',
+ prodH:'販売商品13種',prodD:'横にスワイプしてご覧ください。',bPre:'発売前',bLtd:'限定',k1:'リップバーム・3種',k2:'セット',k3:'マスク',k4:'セラム',k5:'クリーム',
+ p1:'PDRN リップバーム',p1s:'00・01・インテンシブ',p2:'HYDROVUSTER セット',p2s:'マスク・セラム・クリーム',p3:'HYDROVUSTER PDRN SOS ヒアル スージングマスク',p4:'HYDROVUSTER PDRN SOS ダーマ スージングセラム',p5:'HYDROVUSTER PDRN リバリア スージングクリーム',p6:'PDRN リフトクリーム',more:'全13種を見る',
+ evH:'ブルーサンタ ミニゲーム',evD:'サンタが登場する時間に、ポップアップ付近の路上で参加できます。',evK:'サンタ登場時間（韓国時間）',evW:'成功するとリフトクリームのサンプルパウチ、またはプンオパン＆ポラロイド引換券',
+ g1:'3秒<br>タイマー',g2:'落下<br>スティック',g3:'ミステリー<br>ボックス',g4:'人物<br>当てクイズ',g5:'ポーズ<br>合わせ',
+ m1:'ブルーミニプンオパン',m1d:'レシート・引換券1枚につき2個<br>出口前の屋台',m2:'ポラロイドフォトゾーン',m2d:'ブルーツリーの前で撮影し<br>その場で写真をお渡し',
+ gH:'購入金額別プレゼント',gD:'各金額でもらえる特典です（韓国ウォン）。',gAll:'ご購入者全員',gAllT:'ターポリンバッグ・ミニプンオパン',
+ a5:'5万ウォン以上',a10:'10万ウォン以上',a15:'15万ウォン以上',a30:'30万ウォン以上',gKey:'リップバームキーリング',gMask:'マスク2種 各1枚',inc10:'+ リップバームキーリング',gLash:'REJUVUSTER PDRN アイラッシュ グロース ブースター',inc15:'+ リップバームキーリング・マスク2種',
+ t30:'HYDROVUSTER ブランケット・ラッキードロー',s30:'リップバームキーリング、マスク2種に加えて、HYDROVUSTER ブランケット（100 × 100cm）をプレゼント。ラッキードローでは下記4種のうち1つが当たります。',
+ r1:'1等',r2:'2等',r3:'3等',r4:'4等',w1:'HYDROVUSTER セット',w2:'PYDERIN PDRN リフトクリーム',w3:'REJUVUSTER PDRN リジュビネイティング クリーム',w4:'REJUVUSTER PDRN アンチオックス ユース ブースティング セラム',
+ vH:'日程別の会場',rAddr:'住所',rWay:'アクセス',rHours:'営業時間',dAddr:'ソウル特別市 城東区 聖水二路75 1階',hAddr:'ソウル特別市 城東区 演武場キル60 第5棟 1階',dWay:'聖水駅3番出口から徒歩約5分',hWay:'聖水駅3番出口から徒歩約4分',dHours:'毎日 10:00–22:00',hHours:'毎日 10:00–23:00',
+ naver:'NAVER Map',google:'Googleマップ',barD:'ドレミ薬局',barH:'ホン薬局',barSubD:'12.18 – 12.24・10:00–22:00',barSubH:'12.25 – 12.29・10:00–23:00'},
+'zh-CN':{pn1:"PDRN 润唇膏 00",pn2:"PDRN 润唇膏 01",pn3:"PDRN 密集护理润唇膏",pn4:"圣诞版",pn5:"HYDROVUSTER 套装",pn6:"Signature 套装",pn7:"HYDROVUSTER PDRN SOS 玻尿酸舒缓面膜",pn8:"HYDROVUSTER PDRN SOS Derma 舒缓精华液",pn9:"HYDROVUSTER PDRN Rebarrier 舒缓面霜",pn10:"PDRN 紧致面霜",pn11:"CLEARVUSTER PDRN Skin Reset 矿物面膜",pn12:"REJUVUSTER PDRN 焕活乳霜面膜",pn13:"REJUVUSTER PDRN Eyelash Growth Booster",pn4s:"Rejuvenating Cream 25ml<br>Eyelash Growth Booster 8ml",pn5s:"面膜7片<br>精华液40ml<br>面霜60ml",pn6s:"泡沫洁面乳150g<br>紧致爽肤水100ml<br>紧致安瓶精华30ml<br>紧致面霜30ml<br>面膜、手膜、足膜各2片<br>限量销售",grpLip:"润唇膏",grpSet:"版本与套装",grpOne:"单品",less:"收起",igSub:'PYDERIN 官方 Instagram',igCta:'在 Instagram 查看更多',igFollow:'关注',igMore:'查看更多',igQuote:'海外媒体报道过的 HYDROVUSTER 蓝色面膜',igNote:'此为海外媒体报道转引，并非品牌赞助或代言。',videoAlt:'雪中的蓝色圣诞药房',navInfo:'日期',navSpace:'空间',navProd:'产品',navEvent:'活动',navGift:'赠礼',navVenue:'地点',
+ introLabel:'圣水药房快闪店 · 12.18 – 12.29',h1:'圣水药房快闪店<b>PYDERIN 蓝色圣诞</b>',lead:'不同日期在不同药房举办，请确认到访当天的地点。',
+ dDate:'12.18（周五）– 12.24（周四）',hDate:'12.25（周五）– 12.29（周二）',dName:'圣水 Doremi 药房',hName:'圣水 Hone 药房',dMeta:'每天 10:00–22:00 · 圣水二路75',hMeta:'每天 10:00–23:00 · 演武场街60',go:'导航',live:'营业中',open:'开幕',ended:'已结束',
+ spaceH:'Doremi 药房快闪空间',spaceD:'进门后依次是蓝色圣诞树拍照区、自拍区和润唇膏区，出口前有鲷鱼烧小车。',spaceAlt:'Doremi 药房快闪店入口',preChip:'上市前抢先公开',preText:'与 SOONSOO 共同开发的润唇膏3款',
+ prodH:'在售产品13款',prodD:'左右滑动查看。',bPre:'上市前',bLtd:'限量',k1:'润唇膏 · 3款',k2:'套装',k3:'面膜',k4:'精华液',k5:'面霜',
+ p1:'PDRN 润唇膏',p1s:'00 · 01 · 密集护理',p2:'HYDROVUSTER 套装',p2s:'面膜 · 精华液 · 面霜',p3:'HYDROVUSTER PDRN SOS 玻尿酸舒缓面膜',p4:'HYDROVUSTER PDRN SOS Derma 舒缓精华液',p5:'HYDROVUSTER PDRN Rebarrier 舒缓面霜',p6:'PDRN 紧致面霜',more:'查看全部13款',
+ evH:'蓝色圣诞老人小游戏',evD:'圣诞老人登场时，可在快闪店附近街道参与。',evK:'圣诞老人登场时间（韩国时间）',evW:'挑战成功可获得紧致面霜试用装，或鲷鱼烧及拍立得拍摄兑换券',
+ g1:'3秒<br>计时',g2:'接棒<br>挑战',g3:'神秘箱',g4:'看图<br>猜人物',g5:'默契<br>姿势',
+ m1:'蓝色迷你鲷鱼烧',m1d:'每张小票或兑换券可领2个<br>出口前的小车',m2:'拍立得拍照区',m2d:'在蓝色圣诞树前拍摄<br>现场领取照片',
+ gH:'购物满额赠礼',gD:'各消费金额可获得的赠礼（韩元）。',gAll:'所有购物顾客',gAllT:'防水布袋 · 迷你鲷鱼烧',
+ a5:'满5万韩元',a10:'满10万韩元',a15:'满15万韩元',a30:'满30万韩元',gKey:'润唇膏钥匙扣',gMask:'2款面膜，各1片',inc10:'+ 润唇膏钥匙扣',gLash:'REJUVUSTER PDRN Eyelash Growth Booster',inc15:'+ 润唇膏钥匙扣 · 2款面膜',
+ t30:'HYDROVUSTER 毛毯 · 幸运抽奖',s30:'赠送润唇膏钥匙扣、2款面膜及 HYDROVUSTER 毛毯（100 × 100厘米）。每次抽奖可获得以下4款奖品中的1款。',
+ r1:'一等奖',r2:'二等奖',r3:'三等奖',r4:'四等奖',w1:'HYDROVUSTER 套装',w2:'PYDERIN PDRN 紧致面霜',w3:'REJUVUSTER PDRN Rejuvenating Cream',w4:'REJUVUSTER PDRN Anti-Ox Youth Boosting Serum',
+ vH:'各日期地点',rAddr:'地址',rWay:'交通',rHours:'营业时间',dAddr:'首尔特别市城东区圣水二路75 1层',hAddr:'首尔特别市城东区演武场街60 第5栋1层',dWay:'圣水站3号出口步行约5分钟',hWay:'圣水站3号出口步行约4分钟',dHours:'每天 10:00–22:00',hHours:'每天 10:00–23:00',
+ naver:'Naver 地图',google:'Google 地图',barD:'Doremi 药房',barH:'Hone 药房',barSubD:'12.18 – 12.24 · 10:00–22:00',barSubH:'12.25 – 12.29 · 10:00–23:00'},
+'zh-TW':{pn1:"PDRN 護唇膏 00",pn2:"PDRN 護唇膏 01",pn3:"PDRN 密集修護護唇膏",pn4:"聖誕版",pn5:"HYDROVUSTER 套組",pn6:"Signature 套組",pn7:"HYDROVUSTER PDRN SOS 玻尿酸舒緩面膜",pn8:"HYDROVUSTER PDRN SOS Derma 舒緩精華液",pn9:"HYDROVUSTER PDRN Rebarrier 舒緩乳霜",pn10:"PDRN 緊緻乳霜",pn11:"CLEARVUSTER PDRN Skin Reset 礦物面膜",pn12:"REJUVUSTER PDRN 煥活乳霜面膜",pn13:"REJUVUSTER PDRN Eyelash Growth Booster",pn4s:"Rejuvenating Cream 25ml<br>Eyelash Growth Booster 8ml",pn5s:"面膜7片<br>精華液40ml<br>乳霜60ml",pn6s:"泡沫洗面乳150g<br>緊緻化妝水100ml<br>緊緻安瓶精華30ml<br>緊緻乳霜30ml<br>面膜、手膜、足膜各2片<br>限量販售",grpLip:"護唇膏",grpSet:"版本與套組",grpOne:"單品",less:"收起",igSub:'PYDERIN 官方 Instagram',igCta:'在 Instagram 查看更多',igFollow:'追蹤',igMore:'查看更多',igQuote:'海外媒體報導過的 HYDROVUSTER 藍色面膜',igNote:'此為海外媒體報導轉引，並非品牌贊助或代言。',videoAlt:'雪中的藍色聖誕藥局',navInfo:'日期',navSpace:'空間',navProd:'商品',navEvent:'活動',navGift:'贈禮',navVenue:'地點',
+ introLabel:'聖水藥局快閃店 · 12.18 – 12.29',h1:'聖水藥局快閃店<b>PYDERIN 藍色聖誕</b>',lead:'不同日期於不同藥局舉辦，請確認到訪當天的地點。',
+ dDate:'12.18（週五）– 12.24（週四）',hDate:'12.25（週五）– 12.29（週二）',dName:'聖水 Doremi 藥局',hName:'聖水 Hone 藥局',dMeta:'每天 10:00–22:00 · 聖水二路75',hMeta:'每天 10:00–23:00 · 演武場街60',go:'導航',live:'營業中',open:'開幕',ended:'已結束',
+ spaceH:'Doremi 藥局快閃空間',spaceD:'進門後依序是藍色聖誕樹拍照區、自拍區與護唇膏區，出口前有鯛魚燒餐車。',spaceAlt:'Doremi 藥局快閃店入口',preChip:'上市前搶先公開',preText:'與 SOONSOO 共同開發的護唇膏3款',
+ prodH:'販售商品13款',prodD:'左右滑動查看。',bPre:'上市前',bLtd:'限量',k1:'護唇膏 · 3款',k2:'套組',k3:'面膜',k4:'精華液',k5:'乳霜',
+ p1:'PDRN 護唇膏',p1s:'00 · 01 · 密集修護',p2:'HYDROVUSTER 套組',p2s:'面膜 · 精華液 · 乳霜',p3:'HYDROVUSTER PDRN SOS 玻尿酸舒緩面膜',p4:'HYDROVUSTER PDRN SOS Derma 舒緩精華液',p5:'HYDROVUSTER PDRN Rebarrier 舒緩乳霜',p6:'PDRN 緊緻乳霜',more:'查看全部13款',
+ evH:'藍色聖誕老人小遊戲',evD:'聖誕老人登場時，可在快閃店附近街道參加。',evK:'聖誕老人登場時間（韓國時間）',evW:'挑戰成功可獲得緊緻乳霜試用包，或鯛魚燒及拍立得拍攝兌換券',
+ g1:'3秒<br>計時',g2:'接棒<br>挑戰',g3:'神秘箱',g4:'看圖<br>猜人物',g5:'默契<br>姿勢',
+ m1:'藍色迷你鯛魚燒',m1d:'每張收據或兌換券可領2個<br>出口前的餐車',m2:'拍立得拍照區',m2d:'在藍色聖誕樹前拍攝<br>現場領取照片',
+ gH:'購物滿額贈禮',gD:'各消費金額可獲得的贈禮（韓元）。',gAll:'所有購物顧客',gAllT:'防水布袋 · 迷你鯛魚燒',
+ a5:'滿5萬韓元',a10:'滿10萬韓元',a15:'滿15萬韓元',a30:'滿30萬韓元',gKey:'護唇膏鑰匙圈',gMask:'2款面膜，各1片',inc10:'+ 護唇膏鑰匙圈',gLash:'REJUVUSTER PDRN Eyelash Growth Booster',inc15:'+ 護唇膏鑰匙圈 · 2款面膜',
+ t30:'HYDROVUSTER 毛毯 · 幸運抽獎',s30:'贈送護唇膏鑰匙圈、2款面膜及 HYDROVUSTER 毛毯（100 × 100公分）。每次抽獎可獲得以下4款獎品中的1款。',
+ r1:'一等獎',r2:'二等獎',r3:'三等獎',r4:'四等獎',w1:'HYDROVUSTER 套組',w2:'PYDERIN PDRN 緊緻乳霜',w3:'REJUVUSTER PDRN Rejuvenating Cream',w4:'REJUVUSTER PDRN Anti-Ox Youth Boosting Serum',
+ vH:'各日期地點',rAddr:'地址',rWay:'交通',rHours:'營業時間',dAddr:'首爾特別市城東區聖水二路75 1樓',hAddr:'首爾特別市城東區演武場街60 第5棟1樓',dWay:'聖水站3號出口步行約5分鐘',hWay:'聖水站3號出口步行約4分鐘',dHours:'每天 10:00–22:00',hHours:'每天 10:00–23:00',
+ naver:'Naver 地圖',google:'Google 地圖',barD:'Doremi 藥局',barH:'Hone 藥局',barSubD:'12.18 – 12.24 · 10:00–22:00',barSubH:'12.25 – 12.29 · 10:00–23:00'}};
+const qs=new URLSearchParams(location.search);
+const LANGS=Object.keys(T);
+let lang=qs.get('lang');
+if(!LANGS.includes(lang)){const n=(navigator.language||'ko').toLowerCase();lang=n.startsWith('ko')?'ko':n.startsWith('ja')?'ja':(n.startsWith('zh')?(/tw|hk|mo|hant/.test(n)?'zh-TW':'zh-CN'):'en')}
+const L=T[lang];
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=L[e.dataset.i18n]);
+document.querySelectorAll('[data-i18n-alt]').forEach(e=>e.alt=L[e.dataset.i18nAlt]);
+document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.i18nAria]));
+document.querySelectorAll('.lang a').forEach(a=>{const p=new URLSearchParams(location.search);p.set('lang',a.dataset.l);a.href='?'+p;if(a.dataset.l===lang)a.setAttribute('aria-current','true')});
+const mb=document.getElementById('moreBtn'),all13=document.getElementById('all13'),mbt=mb.querySelector('span');
+mb.onclick=()=>{const open=all13.hidden;all13.hidden=!open;mb.setAttribute('aria-expanded',open);mbt.innerHTML=open?L.less:L.more;if(!open)document.getElementById('prod').scrollIntoView({behavior:'smooth'})};
+// 한국어는 네이버지도, 외국어는 구글맵이 먼저
+const first=lang==='ko'?'naver':'google',second=lang==='ko'?'google':'naver';
+function ext(a,href){a.href=href;a.target='_blank';a.rel='noopener'}
+document.querySelectorAll('[data-go]').forEach(a=>ext(a,MAP[a.dataset.go][first]));
+document.querySelectorAll('[data-m1]').forEach(a=>{ext(a,MAP[a.dataset.m1][first]);a.textContent=L[first]});
+document.querySelectorAll('[data-m2]').forEach(a=>{ext(a,MAP[a.dataset.m2][second]);a.textContent=L[second]});
+const today=qs.get('d')||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
+const cur=today>MAP.doremi.end?'hon':'doremi',live=today>=MAP[cur].start&&today<=MAP[cur].end;
+const openTxt=lang==='en'?`${L.open} ${cur==='doremi'?'Dec 18':'Dec 25'}`:`${MAP[cur].start.slice(5).replace('-','.')} ${L.open}`;
+document.querySelectorAll('.date').forEach(d=>{d.classList.toggle('now',d.dataset.v===cur);d.querySelector('.st').textContent=live?L.live:(today<MAP[cur].start?openTxt:L.ended)});
+document.querySelectorAll('details').forEach(d=>d.open=d.dataset.v===cur);
+barName.textContent=cur==='doremi'?(L.barD||L.dName):(L.barH||L.hName);
+if(lang!=='ko'&&innerWidth<400)document.querySelector('.games').classList.add('many');barSub.textContent=(live?L.live+' · ':'')+(cur==='doremi'?L.barSubD:L.barSubH);
+ext(bar1,MAP[cur][first]);bar1.textContent=L.go;ext(bar2,MAP[cur][second]);bar2.textContent=L[second];
+// 섹션 칩
+const links=[...document.querySelectorAll('.chips a')],targets=links.map(a=>document.querySelector(a.getAttribute('href')));
+function upd(){let k=0;targets.forEach((t,i)=>{if(t.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k&&scrollY>innerHeight*.6))}
+addEventListener('scroll',upd,{passive:true});upd();
+// 제품 넘김: 마우스 끌기 + 화살표 + 점
+const rail=document.querySelector('.rail'),prev=document.querySelector('.arrow.prev'),next=document.querySelector('.arrow.next'),dots=document.querySelector('.dots');
+const items=[...rail.children];items.forEach(()=>dots.append(document.createElement('i')));
+const step=()=>items[1].offsetLeft-items[0].offsetLeft;
+prev.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});next.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+function railUpd(){const max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft>max-4;const i=Math.round(rail.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===Math.min(i,items.length-1)))}
+rail.addEventListener('scroll',railUpd,{passive:true});railUpd();
+let sx=0,sl=0,down=false,moved=false;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;rail.classList.add('drag')}rail.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){rail.classList.remove('drag');const i=Math.round(rail.scrollLeft/step());rail.scrollTo({left:i*step(),behavior:'smooth'})}});
+// one range style everywhere: thin no-break spaces around the en dash
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes('–')){n.nodeValue=n.nodeValue.replace(/\s*–\s*/g,'\u202F–\u202F');n.parentElement.style.fontFeatureSettings="'case' 1"}}
+</script>
+</body></html>

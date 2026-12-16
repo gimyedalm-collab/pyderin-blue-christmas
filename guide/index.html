@@ -61,6 +61,7 @@ main{max-width:520px;margin:0 auto;background:#fff;padding-bottom:64px}
 .prod .ph img.sq{position:absolute;left:0;top:4%;width:100%;height:96%;max-width:none}
 .g2c.lips{grid-template-columns:repeat(3,1fr);gap:16px 8px}.lips .pc h3{font-size:13px}
 .prod .ph img.wide{height:auto;width:100%;max-height:60%;margin-bottom:6%}
+.badge.ltd{background:#D61F3C;font-weight:800;letter-spacing:.01em;box-shadow:0 3px 8px rgba(214,31,60,.28);z-index:1}.pc .ph{position:relative}
 .badge{position:absolute;left:10px;top:10px;height:24px;padding:0 9px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center}
 .prod .kind{font-size:12px;font-weight:600;color:var(--navy);margin-top:12px}
 .prod h3{font-size:15px;font-weight:700;line-height:1.38;margin-top:2px}.prod p{font-size:13px;color:var(--muted);margin-top:2px}
@@ -201,7 +202,7 @@ a.pc{display:block;-webkit-tap-highlight-color:transparent}a.pc:active .ph{opaci
   <button class="arrow prev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="rail">
     <div class="prod"><div class="ph"><span class="badge" data-i18n="bPre"></span><img class="sq" src="p/lip-trio.webp" alt=""></div><p class="kind" data-i18n="k1"></p><h3 data-i18n="p1"></h3><p data-i18n="p1s"></p></div>
-    <div class="prod"><div class="ph"><span class="badge" data-i18n="bLtd"></span><img class="wide" src="assets/set-hydro-open.webp" alt=""></div><p class="kind" data-i18n="k2"></p><h3 data-i18n="p2"></h3><p data-i18n="p2s"></p></div>
+    <div class="prod"><div class="ph"><span class="badge ltd" data-i18n="bLtd"></span><img class="wide" src="assets/set-hydro-open.webp" alt=""></div><p class="kind" data-i18n="k2"></p><h3 data-i18n="p2"></h3><p data-i18n="p2s"></p></div>
     <div class="prod"><div class="ph"><img src="assets/skincare-hydro-mask.png" alt=""></div><p class="kind" data-i18n="k3"></p><h3 data-i18n="p3"></h3></div>
     <div class="prod"><div class="ph"><img src="assets/skincare-hydro-serum.png" alt=""></div><p class="kind" data-i18n="k4"></p><h3 data-i18n="p4"></h3></div>
     <div class="prod"><div class="ph"><img src="assets/skincare-hydro-cream.png" alt=""></div><p class="kind" data-i18n="k5"></p><h3 data-i18n="p5"></h3></div>
@@ -219,8 +220,8 @@ a.pc{display:block;-webkit-tap-highlight-color:transparent}a.pc:active .ph{opaci
   </div>
   <p class="grp" data-i18n="grpSet"></p><div class="g2c sets">
     <div class="pc"><div class="ph"><img src="p/set-xmas-front.webp" alt="" loading="lazy"></div><h3 data-i18n="pn4"></h3><p data-i18n="pn4s"></p></div>
-    <div class="pc"><div class="ph"><img src="p/set-hydro-open.webp" alt="" loading="lazy"></div><h3 data-i18n="pn5"></h3><p data-i18n="pn5s"></p></div>
-    <div class="pc"><div class="ph"><img src="p/set-signature.webp" alt="" loading="lazy"></div><h3 data-i18n="pn6"></h3><p data-i18n="pn6s"></p></div>
+    <div class="pc"><div class="ph"><span class="badge ltd" data-i18n="bLtd"></span><img src="p/set-hydro-open.webp" alt="" loading="lazy"></div><h3 data-i18n="pn5"></h3><p data-i18n="pn5s"></p></div>
+    <div class="pc"><div class="ph"><span class="badge ltd" data-i18n="bLtd"></span><img src="p/set-signature.webp" alt="" loading="lazy"></div><h3 data-i18n="pn6"></h3><p data-i18n="pn6s"></p></div>
   </div>
   <p class="grp" data-i18n="grpOne"></p><div class="g2c">
     <a class="pc" href="https://pyderin.com/products/pyderin-hydrovuster-pdrn-sos-hyal-soothing-mask" target="_blank" rel="noopener" data-shop="products/pyderin-hydrovuster-pdrn-sos-hyal-soothing-mask"><div class="ph"><img src="p/skincare-hydro-mask.webp" alt="" loading="lazy"></div><h3 data-i18n="pn7"></h3></a>
@@ -296,7 +297,7 @@ ko:{pn1:"피디알엔 립밤 00",pn2:"피디알엔 립밤 01",pn3:"피디알엔 
  introLabel:'성수 약국 팝업 · 12.18 – 12.29',h1:'성수 약국 팝업<b>피더린 블루 크리스마스</b>',lead:'날짜에 따라 약국이 달라요. 방문할 날을 확인해 주세요.',
  dDate:'12.18(금) – 12.24(목)',hDate:'12.25(금) – 12.29(화)',dName:'성수 도레미약국',hName:'성수 혼약국',dMeta:'매일 10:00 – 22:00 · 성수이로 75',hMeta:'매일 10:00 – 23:00 · 연무장길 60',go:'길찾기',live:'운영 중',open:'오픈',ended:'종료',
  spaceH:'도레미약국 팝업 공간',spaceD:'입구를 지나면 블루 트리 포토존, 셀카존, 립밤존이 있고 출구 앞에 붕어빵 마차가 있어요.',spaceAlt:'도레미약국 팝업 입구',preChip:'출시 전 공개',preText:'순수(SOONSOO)와 함께 만든 립밤 3종',
- prodH:'판매 제품 13종',prodD:'옆으로 넘겨 보세요.',bPre:'출시 전',bLtd:'한정',k1:'립밤 · 3종',k2:'세트',k3:'마스크',k4:'세럼',k5:'크림',
+ prodH:'판매 제품 13종',prodD:'옆으로 넘겨 보세요.',bPre:'출시 전',bLtd:'한정 판매',k1:'립밤 · 3종',k2:'세트',k3:'마스크',k4:'세럼',k5:'크림',
  p1:'피디알엔 립밤',p1s:'00 · 01 · 인텐시브',p2:'하이드로부스터 세트',p2s:'마스크 · 세럼 · 크림',p3:'하이드로부스터 피디알엔 에스오에스 히알 수딩 마스크',p4:'하이드로부스터 피디알엔 에스오에스 더마 수딩 세럼',p5:'하이드로부스터 피디알엔 리베리어 수딩 크림',p6:'피디알엔 탄력 크림',more:'13종 전체 보기',
  evH:'블루 산타 미니게임',evD:'산타가 나오는 시간에 팝업 근처 거리에서 참여할 수 있어요.',evK:'산타 나오는 시간',evW:'성공하면 탄력 크림 샤쉐 또는 붕어빵·폴라로이드 교환권',
  g1:'3초<br>타이머',g2:'드랍<br>스틱',g3:'미스터리<br>박스',g4:'인물<br>맞히기',g5:'텔레파시<br>포즈',
@@ -326,7 +327,7 @@ ja:{pn1:"PDRN リップバーム 00",pn2:"PDRN リップバーム 01",pn3:"PDRN 
  introLabel:'聖水 薬局ポップアップ・12.18 – 12.29',h1:'聖水 薬局ポップアップ<b>PYDERIN ブルークリスマス</b>',lead:'日程によって会場の薬局が変わります。ご来場日の会場をご確認ください。',
  dDate:'12.18（金）– 12.24（木）',hDate:'12.25（金）– 12.29（火）',dName:'聖水 ドレミ薬局',hName:'聖水 ホン薬局',dMeta:'毎日 10:00–22:00・聖水二路75',hMeta:'毎日 10:00–23:00・演武場キル60',go:'ルート',live:'営業中',open:'オープン',ended:'終了',
  spaceH:'ドレミ薬局ポップアップの会場',spaceD:'入口を抜けるとブルーツリーのフォトゾーン、セルフィーゾーン、リップバームゾーンがあり、出口前にプンオパンの屋台があります。',spaceAlt:'ドレミ薬局ポップアップの入口',preChip:'先行公開',preText:'SOONSOOと共同開発したリップバーム3種',
- prodH:'販売商品13種',prodD:'横にスワイプしてご覧ください。',bPre:'発売前',bLtd:'限定',k1:'リップバーム・3種',k2:'セット',k3:'マスク',k4:'セラム',k5:'クリーム',
+ prodH:'販売商品13種',prodD:'横にスワイプしてご覧ください。',bPre:'発売前',bLtd:'限定販売',k1:'リップバーム・3種',k2:'セット',k3:'マスク',k4:'セラム',k5:'クリーム',
  p1:'PDRN リップバーム',p1s:'00・01・インテンシブ',p2:'HYDROVUSTER セット',p2s:'マスク・セラム・クリーム',p3:'HYDROVUSTER PDRN SOS ヒアル スージングマスク',p4:'HYDROVUSTER PDRN SOS ダーマ スージングセラム',p5:'HYDROVUSTER PDRN リバリア スージングクリーム',p6:'PDRN リフトクリーム',more:'全13種を見る',
  evH:'ブルーサンタ ミニゲーム',evD:'サンタが登場する時間に、ポップアップ付近の路上で参加できます。',evK:'サンタ登場時間（韓国時間）',evW:'成功するとリフトクリームのサンプルパウチ、またはプンオパン＆ポラロイド引換券',
  g1:'3秒<br>タイマー',g2:'落下<br>スティック',g3:'ミステリー<br>ボックス',g4:'人物<br>当てクイズ',g5:'ポーズ<br>合わせ',
@@ -341,7 +342,7 @@ ja:{pn1:"PDRN リップバーム 00",pn2:"PDRN リップバーム 01",pn3:"PDRN 
  introLabel:'圣水药房快闪店 · 12.18 – 12.29',h1:'圣水药房快闪店<b>PYDERIN 蓝色圣诞</b>',lead:'不同日期在不同药房举办，请确认到访当天的地点。',
  dDate:'12.18（周五）– 12.24（周四）',hDate:'12.25（周五）– 12.29（周二）',dName:'圣水 Doremi 药房',hName:'圣水 Hone 药房',dMeta:'每天 10:00–22:00 · 圣水二路75',hMeta:'每天 10:00–23:00 · 演武场街60',go:'导航',live:'营业中',open:'开幕',ended:'已结束',
  spaceH:'Doremi 药房快闪空间',spaceD:'进门后依次是蓝色圣诞树拍照区、自拍区和润唇膏区，出口前有鲷鱼烧小车。',spaceAlt:'Doremi 药房快闪店入口',preChip:'上市前抢先公开',preText:'与 SOONSOO 共同开发的润唇膏3款',
- prodH:'在售产品13款',prodD:'左右滑动查看。',bPre:'上市前',bLtd:'限量',k1:'润唇膏 · 3款',k2:'套装',k3:'面膜',k4:'精华液',k5:'面霜',
+ prodH:'在售产品13款',prodD:'左右滑动查看。',bPre:'上市前',bLtd:'限量发售',k1:'润唇膏 · 3款',k2:'套装',k3:'面膜',k4:'精华液',k5:'面霜',
  p1:'PDRN 润唇膏',p1s:'00 · 01 · 密集护理',p2:'HYDROVUSTER 套装',p2s:'面膜 · 精华液 · 面霜',p3:'HYDROVUSTER PDRN SOS 玻尿酸舒缓面膜',p4:'HYDROVUSTER PDRN SOS Derma 舒缓精华液',p5:'HYDROVUSTER PDRN Rebarrier 舒缓面霜',p6:'PDRN 紧致面霜',more:'查看全部13款',
  evH:'蓝色圣诞老人小游戏',evD:'圣诞老人登场时，可在快闪店附近街道参与。',evK:'圣诞老人登场时间（韩国时间）',evW:'挑战成功可获得紧致面霜试用装，或鲷鱼烧及拍立得拍摄兑换券',
  g1:'3秒<br>计时',g2:'接棒<br>挑战',g3:'神秘箱',g4:'看图<br>猜人物',g5:'默契<br>姿势',
@@ -356,7 +357,7 @@ ja:{pn1:"PDRN リップバーム 00",pn2:"PDRN リップバーム 01",pn3:"PDRN 
  introLabel:'聖水藥局快閃店 · 12.18 – 12.29',h1:'聖水藥局快閃店<b>PYDERIN 藍色聖誕</b>',lead:'不同日期於不同藥局舉辦，請確認到訪當天的地點。',
  dDate:'12.18（週五）– 12.24（週四）',hDate:'12.25（週五）– 12.29（週二）',dName:'聖水 Doremi 藥局',hName:'聖水 Hone 藥局',dMeta:'每天 10:00–22:00 · 聖水二路75',hMeta:'每天 10:00–23:00 · 演武場街60',go:'導航',live:'營業中',open:'開幕',ended:'已結束',
  spaceH:'Doremi 藥局快閃空間',spaceD:'進門後依序是藍色聖誕樹拍照區、自拍區與護唇膏區，出口前有鯛魚燒餐車。',spaceAlt:'Doremi 藥局快閃店入口',preChip:'上市前搶先公開',preText:'與 SOONSOO 共同開發的護唇膏3款',
- prodH:'販售商品13款',prodD:'左右滑動查看。',bPre:'上市前',bLtd:'限量',k1:'護唇膏 · 3款',k2:'套組',k3:'面膜',k4:'精華液',k5:'乳霜',
+ prodH:'販售商品13款',prodD:'左右滑動查看。',bPre:'上市前',bLtd:'限量發售',k1:'護唇膏 · 3款',k2:'套組',k3:'面膜',k4:'精華液',k5:'乳霜',
  p1:'PDRN 護唇膏',p1s:'00 · 01 · 密集修護',p2:'HYDROVUSTER 套組',p2s:'面膜 · 精華液 · 乳霜',p3:'HYDROVUSTER PDRN SOS 玻尿酸舒緩面膜',p4:'HYDROVUSTER PDRN SOS Derma 舒緩精華液',p5:'HYDROVUSTER PDRN Rebarrier 舒緩乳霜',p6:'PDRN 緊緻乳霜',more:'查看全部13款',
  evH:'藍色聖誕老人小遊戲',evD:'聖誕老人登場時，可在快閃店附近街道參加。',evK:'聖誕老人登場時間（韓國時間）',evW:'挑戰成功可獲得緊緻乳霜試用包，或鯛魚燒及拍立得拍攝兌換券',
  g1:'3秒<br>計時',g2:'接棒<br>挑戰',g3:'神秘箱',g4:'看圖<br>猜人物',g5:'默契<br>姿勢',
